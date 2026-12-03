@@ -65,6 +65,7 @@ export const scoutTheBlueDorry20261210: ScoutBanner = {
     },
     pickups,
     featuredCharacterId: "the-blue-dorry",
+    provisionalNotice: "Normal-rate simulation only: 11 pulls cost 50 diamonds. The in-game banner costs 30 per step; Step-Up rewards and the eight-loop limit are not simulated.",
     rates: {
         pickup: totalPickupRate,
         bf: 0,
