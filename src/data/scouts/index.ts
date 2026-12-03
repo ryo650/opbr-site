@@ -57,7 +57,10 @@ import { scoutEggheadStussy20261202 } from "./egghead-stussy-20261202";
 
 import { scoutTheIronGiantEmet20261228 } from "./the-iron-giant-emet-20261228";
 
+import { scoutTheBlueDorry20261210 } from "./the-blue-dorry-20261210";
+
 export const scouts = [
+    scoutTheBlueDorry20261210,
     scoutTheIronGiantEmet20261228,
     scoutEggheadStussy20261202,
     scoutAwakenedFormRobLucci20261126,
