@@ -488,7 +488,21 @@ const november24TierReorder: ImportantTierUpdate = {
   ],
 };
 
+const december7TierReorder: ImportantTierUpdate = {
+  id: "2026-12-07-tier-list-b-tier-reorder",
+  status: "published",
+  publishedAt: "2026-12-07T14:42:00+09:00",
+  title: "December 7 Tier List: B Tier changes",
+  summary: "Divine Departure Shanks leaves the ranked list. In B Tier, Kuzan goes immediately before black Lucci, CP9 Jabra immediately after Blackbeard, and CP9 Blueno immediately after Halloween Uta. Stussy moves from A Tier to immediately after black Lucci in B Tier. Kuzan's Down marker is removed, and Stussy keeps her existing Up marker.",
+  changes: november24TierReorder.changes
+    .filter(({ characterId }) => characterId !== "blackbeard-pirates-kuzan" && characterId !== "divine-departure-shanks")
+    .map((change) => change.characterId === "vegapunk-s-spy-stussy"
+      ? { ...change, toTier: "B", reason: "Stussy moves from the end of A Tier to immediately after black Lucci in B Tier and keeps her November 19 Up assessment." }
+      : change),
+};
+
 export const importantTierUpdates: ImportantTierUpdate[] = [
+  december7TierReorder,
   november24TierReorder,
   november19TierReorder,
   {

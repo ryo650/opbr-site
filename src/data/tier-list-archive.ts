@@ -383,3 +383,77 @@ export const tierListNovember19 = [
   },
   { tier: "D", colorClass: "D", hidden: true, characterIds: [] },
 ];
+
+// Snapshot of the November 24 placements before the December 7 editorial update.
+export const tierListNovember24 = [
+  { tier: "god", colorClass: "god", hidden: true, characterIds: [] },
+  {
+    tier: "SS",
+    colorClass: "SS",
+    characterIds: [
+      "future-where-i-m-the-most-free-jewelry-bonney",
+      "awakened-form-rob-lucci",
+      "the-five-elders-st-shepherd-ju-peter",
+    ],
+  },
+  {
+    tier: "S",
+    colorClass: "S",
+    characterIds: [
+      "flame-emperor-sabo",
+      "the-five-elders-st-topman-warcury",
+      "film-red-shanks",
+    ],
+  },
+  {
+    tier: "A",
+    colorClass: "A",
+    characterIds: [
+      "the-four-emperors-monkey-d-luffy",
+      "winner-island-trafalgar-law",
+      "ama-no-murakumo-sword-kizaru",
+      "animal-kingdom-pirates-lead-performer-king",
+      "great-pirate-edward-newgate",
+      "the-five-elders-st-ethanbaron-v-nusjuro",
+      "vegapunk-s-spy-stussy",
+    ],
+  },
+  {
+    tier: "B",
+    colorClass: "B",
+    characterIds: [
+      "battle-of-monsters-on-onigashima-kaido",
+      "the-five-elders-st-marcus-mars",
+      "seraphim-s-snake",
+      "father-and-daughter-kuma-bonny",
+      "unexpected-collaboration-rob-lucci",
+      "the-four-emperors-marshall-d-teach",
+      "the-wings-zoro-sanji",
+      "seraphim-s-bear",
+      "king-of-the-pirates-gol-d-roger",
+      "great-pirate-gol-d-roger",
+      "kaido-s-son-yamato",
+      "egghead-sanji",
+      "egghead-tony-tony-chopper",
+      "happy-halloween-uta",
+    ],
+  },
+  {
+    tier: "C",
+    colorClass: "C",
+    characterIds: [
+      "blackbeard-pirates-kuzan",
+      "seraphim-s-shark",
+      "genius-scientist-vegapunk",
+      "punk-02-lilith",
+      "seraphim-s-hawk",
+      "legendary-hero-monkey-d-garp",
+      "asl-ace-sabo-luffy",
+      "red-rock-monkey-d-luffy",
+      "navy-hq-fleet-admiral-akainu",
+      "man-who-dreams-of-becoming-the-king-of-the-pirates-monkey-d-luffy",
+      "divine-departure-shanks",
+    ],
+  },
+  { tier: "D", colorClass: "D", hidden: true, characterIds: [] },
+];
