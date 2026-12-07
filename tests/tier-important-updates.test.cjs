@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { getImportantTierUpdateState } = require('../src/lib/tier-important-updates');
 const { importantTierUpdates } = require('../src/data/tier-important-updates');
 const { tierList, visibleTierList } = require('../src/data/tierList');
-const { tierListOctober10, tierListBeforeOctober22Reorder, tierListOctober22, tierListNovember4, tierListNovember15, tierListNovember19 } = require('../src/data/tier-list-archive');
+const { tierListOctober10, tierListBeforeOctober22Reorder, tierListOctober22, tierListNovember4, tierListNovember15, tierListNovember19, tierListNovember24 } = require('../src/data/tier-list-archive');
 const { characters } = require('../src/data/characters');
 const { demoUpdate, demoNow, getDemoScenario } = require('./fixtures/tier-important-updates');
 const day = 24 * 60 * 60 * 1000;
@@ -508,7 +508,7 @@ test('November 15 retains every Up and Down marker while placing Lucci in SS', (
   assert.equal(after.badges['awakened-form-rob-lucci'].kind, 'rise');
   assert.equal(Object.keys(after.badges).length, 15);
   assert.deepEqual(markerKinds(after.badges), markerKinds(before.badges));
-  assert.deepEqual(state(importantTierUpdates, start + 14 * day, tierListNovember15).badges, {});
+  assert.deepEqual(state([update], start + 14 * day, tierListNovember15).badges, {});
 });
 
 test('November 19 keeps all 15 existing directions and adds only Stussy Up', () => {
@@ -532,16 +532,16 @@ test('November 24 places the five requested characters and preserves all other p
   const update = importantTierUpdates.find(({ id }) => id === '2026-11-24-tier-list-reorder-s-bear-kizaru-up');
   const start = Date.parse(update.publishedAt);
   const previous = state(importantTierUpdates, start - 1, tierListNovember19);
-  const current = state(importantTierUpdates, start, tierList);
+  const current = state(importantTierUpdates, start, tierListNovember24);
   const moved = new Set(["seraphim-s-bear","seraphim-s-hawk","blackbeard-pirates-kuzan","ama-no-murakumo-sword-kizaru","great-pirate-gol-d-roger"]);
   const previousIds = tierListNovember19.flatMap(({ characterIds }) => characterIds);
-  const currentIds = tierList.flatMap(({ characterIds }) => characterIds);
+  const currentIds = tierListNovember24.flatMap(({ characterIds }) => characterIds);
   assert.equal(currentIds.length, previousIds.length + 2);
   assert.equal(new Set(currentIds).size, currentIds.length);
   assert.ok(currentIds.every((id) => characters[id]));
   assert.ok(previousIds.every((id) => currentIds.includes(id)));
   for (const row of tierListNovember19) {
-    const actual = tierList.find(({ tier }) => tier === row.tier);
+    const actual = tierListNovember24.find(({ tier }) => tier === row.tier);
     assert.deepEqual(actual.characterIds.filter((id) => !moved.has(id)), row.characterIds.filter((id) => !moved.has(id)));
   }
   for (const [tier, id, target] of [
@@ -550,11 +550,11 @@ test('November 24 places the five requested characters and preserves all other p
     ['B', 'great-pirate-gol-d-roger', 'kaido-s-son-yamato'],
     ['C', 'seraphim-s-hawk', 'legendary-hero-monkey-d-garp'],
   ]) {
-    const placements = tierList.find((row) => row.tier === tier).characterIds;
+    const placements = tierListNovember24.find((row) => row.tier === tier).characterIds;
     assert.ok(placements.includes(id));
     assert.equal(placements.indexOf(id) + 1, placements.indexOf(target));
   }
-  assert.equal(tierList.find(({ tier }) => tier === 'C').characterIds[0], 'blackbeard-pirates-kuzan');
+  assert.equal(tierListNovember24.find(({ tier }) => tier === 'C').characterIds[0], 'blackbeard-pirates-kuzan');
   const markerKinds = (badges) => Object.fromEntries(Object.entries(badges).map(([id, badge]) => [id, badge.kind]));
   assert.equal(current.update, update);
   assert.equal(Object.keys(previous.badges).length, 16);
@@ -566,6 +566,52 @@ test('November 24 places the five requested characters and preserves all other p
   assert.equal(current.badges['blackbeard-pirates-kuzan'].kind, 'fall');
   assert.equal(current.badges['seraphim-s-hawk'], undefined);
   assert.equal(current.badges['great-pirate-gol-d-roger'], undefined);
+});
+
+test('December 7 moves only the five requested characters and preserves the other assessment markers', () => {
+  const update = importantTierUpdates.find(({ id }) => id === '2026-12-07-tier-list-b-tier-reorder');
+  const start = Date.parse(update.publishedAt);
+  const previous = state(importantTierUpdates, start - 1, tierListNovember24);
+  const current = state(importantTierUpdates, start, tierList);
+  const shanks = 'divine-departure-shanks';
+  const kuzan = 'blackbeard-pirates-kuzan';
+  const stussy = 'vegapunk-s-spy-stussy';
+  const jabra = 'cp9-jabra';
+  const blueno = 'cp9-blueno';
+  const changed = new Set([shanks, kuzan, stussy, jabra, blueno]);
+  const previousIds = tierListNovember24.flatMap(({ characterIds }) => characterIds);
+  const currentIds = tierList.flatMap(({ characterIds }) => characterIds);
+
+  assert.deepEqual(new Set(currentIds), new Set([...previousIds.filter((id) => id !== shanks), jabra, blueno]));
+  assert.equal(new Set(currentIds).size, currentIds.length);
+  assert.ok(currentIds.every((id) => characters[id]));
+  assert.deepEqual(
+    tierList.map((row) => ({ ...row, characterIds: row.characterIds.filter((id) => !changed.has(id)) })),
+    tierListNovember24.map((row) => ({ ...row, characterIds: row.characterIds.filter((id) => !changed.has(id)) })),
+  );
+
+  const bTier = tierList.find(({ tier }) => tier === 'B').characterIds;
+  for (const sequence of [
+    [kuzan, 'unexpected-collaboration-rob-lucci', stussy],
+    ['the-four-emperors-marshall-d-teach', jabra],
+    ['happy-halloween-uta', blueno],
+  ]) {
+    const index = bTier.indexOf(sequence[0]);
+    assert.ok(index >= 0, sequence[0]);
+    assert.deepEqual(bTier.slice(index, index + sequence.length), sequence);
+  }
+
+  assert.equal(current.update, update);
+  assert.equal(previous.badges[kuzan].kind, 'fall');
+  assert.equal(previous.badges[shanks].kind, 'rise');
+  assert.equal(previous.badges[stussy].kind, 'rise');
+  const markerKinds = (badges) => Object.fromEntries(Object.entries(badges).map(([id, badge]) => [id, badge.kind]));
+  const expected = markerKinds(previous.badges);
+  delete expected[kuzan];
+  delete expected[shanks];
+  assert.deepEqual(markerKinds(current.badges), expected);
+  assert.equal(current.currentTiers[shanks], undefined);
+  assert.equal(current.badges[stussy].kind, 'rise');
 });
 
 test('dated public summary preserves history and distinguishes it from current tiers and ordering', () => {

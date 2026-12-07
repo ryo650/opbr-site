@@ -14,6 +14,7 @@ type TierRow = {
 // November 15 moves Bonney and Lucci ahead of Peter in SS and puts Sabo first in S.
 // November 19 adds Stussy and reorders A/B/C; November 15 placements are archived in tier-list-archive.ts.
 // November 24 adds S-Bear and S-Hawk and reorders Kizaru, Kuzan and black Roger.
+// December 7 moves white Shanks out of the rankings and updates B Tier.
 export const tierList: TierRow[] = [
   { tier: "god", colorClass: "god", hidden: true, characterIds: [] },
   {
@@ -44,7 +45,6 @@ export const tierList: TierRow[] = [
       "animal-kingdom-pirates-lead-performer-king",
       "great-pirate-edward-newgate",
       "the-five-elders-st-ethanbaron-v-nusjuro",
-      "vegapunk-s-spy-stussy",
     ],
   },
   {
@@ -55,8 +55,11 @@ export const tierList: TierRow[] = [
       "the-five-elders-st-marcus-mars",
       "seraphim-s-snake",
       "father-and-daughter-kuma-bonny",
+      "blackbeard-pirates-kuzan",
       "unexpected-collaboration-rob-lucci",
+      "vegapunk-s-spy-stussy",
       "the-four-emperors-marshall-d-teach",
+      "cp9-jabra",
       "the-wings-zoro-sanji",
       "seraphim-s-bear",
       "king-of-the-pirates-gol-d-roger",
@@ -65,13 +68,13 @@ export const tierList: TierRow[] = [
       "egghead-sanji",
       "egghead-tony-tony-chopper",
       "happy-halloween-uta",
+      "cp9-blueno",
     ],
   },
   {
     tier: "C",
     colorClass: "C",
     characterIds: [
-      "blackbeard-pirates-kuzan",
       "seraphim-s-shark",
       "genius-scientist-vegapunk",
       "punk-02-lilith",
@@ -81,7 +84,6 @@ export const tierList: TierRow[] = [
       "red-rock-monkey-d-luffy",
       "navy-hq-fleet-admiral-akainu",
       "man-who-dreams-of-becoming-the-king-of-the-pirates-monkey-d-luffy",
-      "divine-departure-shanks",
     ],
   },
   { tier: "D", colorClass: "D", hidden: true, characterIds: [] },
