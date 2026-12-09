@@ -457,3 +457,78 @@ export const tierListNovember24 = [
   },
   { tier: "D", colorClass: "D", hidden: true, characterIds: [] },
 ];
+
+// Snapshot of the December 7 placements before the December 9 editorial update.
+export const tierListDecember7 = [
+  { tier: "god", colorClass: "god", hidden: true, characterIds: [] },
+  {
+    tier: "SS",
+    colorClass: "SS",
+    characterIds: [
+      "future-where-i-m-the-most-free-jewelry-bonney",
+      "awakened-form-rob-lucci",
+      "the-five-elders-st-shepherd-ju-peter",
+    ],
+  },
+  {
+    tier: "S",
+    colorClass: "S",
+    characterIds: [
+      "flame-emperor-sabo",
+      "the-five-elders-st-topman-warcury",
+      "film-red-shanks",
+    ],
+  },
+  {
+    tier: "A",
+    colorClass: "A",
+    characterIds: [
+      "the-four-emperors-monkey-d-luffy",
+      "winner-island-trafalgar-law",
+      "ama-no-murakumo-sword-kizaru",
+      "animal-kingdom-pirates-lead-performer-king",
+      "great-pirate-edward-newgate",
+      "the-five-elders-st-ethanbaron-v-nusjuro",
+    ],
+  },
+  {
+    tier: "B",
+    colorClass: "B",
+    characterIds: [
+      "battle-of-monsters-on-onigashima-kaido",
+      "the-five-elders-st-marcus-mars",
+      "seraphim-s-snake",
+      "father-and-daughter-kuma-bonny",
+      "blackbeard-pirates-kuzan",
+      "unexpected-collaboration-rob-lucci",
+      "vegapunk-s-spy-stussy",
+      "the-four-emperors-marshall-d-teach",
+      "cp9-jabra",
+      "the-wings-zoro-sanji",
+      "seraphim-s-bear",
+      "king-of-the-pirates-gol-d-roger",
+      "great-pirate-gol-d-roger",
+      "kaido-s-son-yamato",
+      "egghead-sanji",
+      "egghead-tony-tony-chopper",
+      "happy-halloween-uta",
+      "cp9-blueno",
+    ],
+  },
+  {
+    tier: "C",
+    colorClass: "C",
+    characterIds: [
+      "seraphim-s-shark",
+      "genius-scientist-vegapunk",
+      "punk-02-lilith",
+      "seraphim-s-hawk",
+      "legendary-hero-monkey-d-garp",
+      "asl-ace-sabo-luffy",
+      "red-rock-monkey-d-luffy",
+      "navy-hq-fleet-admiral-akainu",
+      "man-who-dreams-of-becoming-the-king-of-the-pirates-monkey-d-luffy",
+    ],
+  },
+  { tier: "D", colorClass: "D", hidden: true, characterIds: [] },
+];

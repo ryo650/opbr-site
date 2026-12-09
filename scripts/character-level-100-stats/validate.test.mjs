@@ -25,8 +25,8 @@ const partialEntry = { characterId: "fixture-character", baseHp: 7_420, baseAtk:
 test("production Base Stats catalog passes validation after the reviewed Max-to-Base conversion", () => {
   const result = validateCharacterLevel100BaseStats(characterLevel100BaseStatsCatalog, characters);
   assert.deepEqual(result.errors, []);
-  assert.equal(result.entryCount, 42);
-  assert.equal(result.verifiedCount, 42);
+  assert.equal(result.entryCount, 43);
+  assert.equal(result.verifiedCount, 43);
   assert.equal(result.pendingCount, 0);
   assert.equal(result.partialCount, 0);
 });

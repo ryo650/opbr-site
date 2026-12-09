@@ -30,6 +30,10 @@ export function getSelectableCharacterLevel100BaseStats(
 // Enter Base HP / ATK / DEF directly after confirming them in game. Pending
 // targets deliberately use null rather than guessed or displayed values.
 export const characterLevel100BaseStatsCatalog: readonly CharacterLevel100BaseStats[] = [
+  // Lv.100, 52/52 Boost Max preview (IMG_6193):
+  // displayed HP 9,163 / ATK 2,509 / DEF 2,031 minus Boost Max 2,580 / 640 / 640.
+  { characterId: "the-pirate-king-s-left-arm-scopper-gaban", baseHp: 6_583, baseAtk: 1_869, baseDef: 1_391 },
+
   // Lv.100 screenshots (Boost 52/52): subtract 2,580 HP / 640 ATK / 640 DEF from displayed values.
   // Emet displayed HP 10,221 / ATK 1,876 / DEF 2,381.
   { characterId: "the-iron-giant-emet", baseHp: 7_641, baseAtk: 1_236, baseDef: 1_741 },

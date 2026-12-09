@@ -15,6 +15,7 @@ type TierRow = {
 // November 19 adds Stussy and reorders A/B/C; November 15 placements are archived in tier-list-archive.ts.
 // November 24 adds S-Bear and S-Hawk and reorders Kizaru, Kuzan and black Roger.
 // December 7 moves white Shanks out of the rankings and updates B Tier.
+// December 9 adds Gaban to A, places Kyros first in B, and moves S-Bear to the end of B.
 export const tierList: TierRow[] = [
   { tier: "god", colorClass: "god", hidden: true, characterIds: [] },
   {
@@ -45,12 +46,14 @@ export const tierList: TierRow[] = [
       "animal-kingdom-pirates-lead-performer-king",
       "great-pirate-edward-newgate",
       "the-five-elders-st-ethanbaron-v-nusjuro",
+      "the-pirate-king-s-left-arm-scopper-gaban",
     ],
   },
   {
     tier: "B",
     colorClass: "B",
     characterIds: [
+      "legendary-gladiator-kyros",
       "battle-of-monsters-on-onigashima-kaido",
       "the-five-elders-st-marcus-mars",
       "seraphim-s-snake",
@@ -61,7 +64,6 @@ export const tierList: TierRow[] = [
       "the-four-emperors-marshall-d-teach",
       "cp9-jabra",
       "the-wings-zoro-sanji",
-      "seraphim-s-bear",
       "king-of-the-pirates-gol-d-roger",
       "great-pirate-gol-d-roger",
       "kaido-s-son-yamato",
@@ -69,6 +71,7 @@ export const tierList: TierRow[] = [
       "egghead-tony-tony-chopper",
       "happy-halloween-uta",
       "cp9-blueno",
+      "seraphim-s-bear",
     ],
   },
   {

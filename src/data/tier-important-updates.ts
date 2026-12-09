@@ -501,7 +501,28 @@ const december7TierReorder: ImportantTierUpdate = {
       : change),
 };
 
+const december9TierReorder: ImportantTierUpdate = {
+  id: "2026-12-09-tier-list-gaban-kyros",
+  status: "published",
+  publishedAt: "2026-12-09T15:42:45+09:00",
+  title: "December 9 Tier List",
+  summary: "Gaban enters A Tier immediately after Nusjuro. Kyros rises to the top of B Tier, and S-Bear moves to the bottom of B Tier.",
+  changes: [
+    {
+      characterId: "legendary-gladiator-kyros",
+      kind: "rise",
+      fromTier: null,
+      toTier: "B",
+      reason: "Rises from unranked to the top of B Tier.",
+    },
+    ...december7TierReorder.changes.map((change) => change.characterId === "seraphim-s-bear"
+      ? { ...change, reason: "Moves to the bottom of B Tier and keeps his existing Up assessment." }
+      : change),
+  ],
+};
+
 export const importantTierUpdates: ImportantTierUpdate[] = [
+  december9TierReorder,
   december7TierReorder,
   november24TierReorder,
   november19TierReorder,
