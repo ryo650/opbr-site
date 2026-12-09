@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { getImportantTierUpdateState } = require('../src/lib/tier-important-updates');
 const { importantTierUpdates } = require('../src/data/tier-important-updates');
 const { tierList, visibleTierList } = require('../src/data/tierList');
-const { tierListOctober10, tierListBeforeOctober22Reorder, tierListOctober22, tierListNovember4, tierListNovember15, tierListNovember19, tierListNovember24 } = require('../src/data/tier-list-archive');
+const { tierListOctober10, tierListBeforeOctober22Reorder, tierListOctober22, tierListNovember4, tierListNovember15, tierListNovember19, tierListNovember24, tierListDecember7 } = require('../src/data/tier-list-archive');
 const { characters } = require('../src/data/characters');
 const { demoUpdate, demoNow, getDemoScenario } = require('./fixtures/tier-important-updates');
 const day = 24 * 60 * 60 * 1000;
@@ -572,7 +572,7 @@ test('December 7 moves only the five requested characters and preserves the othe
   const update = importantTierUpdates.find(({ id }) => id === '2026-12-07-tier-list-b-tier-reorder');
   const start = Date.parse(update.publishedAt);
   const previous = state(importantTierUpdates, start - 1, tierListNovember24);
-  const current = state(importantTierUpdates, start, tierList);
+  const current = state(importantTierUpdates, start, tierListDecember7);
   const shanks = 'divine-departure-shanks';
   const kuzan = 'blackbeard-pirates-kuzan';
   const stussy = 'vegapunk-s-spy-stussy';
@@ -580,17 +580,17 @@ test('December 7 moves only the five requested characters and preserves the othe
   const blueno = 'cp9-blueno';
   const changed = new Set([shanks, kuzan, stussy, jabra, blueno]);
   const previousIds = tierListNovember24.flatMap(({ characterIds }) => characterIds);
-  const currentIds = tierList.flatMap(({ characterIds }) => characterIds);
+  const currentIds = tierListDecember7.flatMap(({ characterIds }) => characterIds);
 
   assert.deepEqual(new Set(currentIds), new Set([...previousIds.filter((id) => id !== shanks), jabra, blueno]));
   assert.equal(new Set(currentIds).size, currentIds.length);
   assert.ok(currentIds.every((id) => characters[id]));
   assert.deepEqual(
-    tierList.map((row) => ({ ...row, characterIds: row.characterIds.filter((id) => !changed.has(id)) })),
+    tierListDecember7.map((row) => ({ ...row, characterIds: row.characterIds.filter((id) => !changed.has(id)) })),
     tierListNovember24.map((row) => ({ ...row, characterIds: row.characterIds.filter((id) => !changed.has(id)) })),
   );
 
-  const bTier = tierList.find(({ tier }) => tier === 'B').characterIds;
+  const bTier = tierListDecember7.find(({ tier }) => tier === 'B').characterIds;
   for (const sequence of [
     [kuzan, 'unexpected-collaboration-rob-lucci', stussy],
     ['the-four-emperors-marshall-d-teach', jabra],
@@ -612,6 +612,29 @@ test('December 7 moves only the five requested characters and preserves the othe
   assert.deepEqual(markerKinds(current.badges), expected);
   assert.equal(current.currentTiers[shanks], undefined);
   assert.equal(current.badges[stussy].kind, 'rise');
+});
+
+test('December 9 places Gaban after Nusjuro, raises Kyros, and moves S-Bear to the end of B', () => {
+  const gaban = 'the-pirate-king-s-left-arm-scopper-gaban';
+  const nusjuro = 'the-five-elders-st-ethanbaron-v-nusjuro';
+  const kyros = 'legendary-gladiator-kyros';
+  const sBear = 'seraphim-s-bear';
+  const expected = structuredClone(tierListDecember7);
+  const aTier = expected.find(({ tier }) => tier === 'A').characterIds;
+  const bTier = expected.find(({ tier }) => tier === 'B').characterIds;
+  aTier.splice(aTier.indexOf(nusjuro) + 1, 0, gaban);
+  bTier.splice(bTier.indexOf(sBear), 1);
+  bTier.unshift(kyros);
+  bTier.push(sBear);
+  assert.deepEqual(tierList, expected);
+
+  const update = importantTierUpdates.find(({ id }) => id === '2026-12-09-tier-list-gaban-kyros');
+  const start = Date.parse(update.publishedAt);
+  const previous = state(importantTierUpdates, start - 1, tierListDecember7);
+  const current = state(importantTierUpdates, start, tierList);
+  const markerKinds = (badges) => Object.fromEntries(Object.entries(badges).map(([id, badge]) => [id, badge.kind]));
+  assert.equal(current.update, update);
+  assert.deepEqual(markerKinds(current.badges), { ...markerKinds(previous.badges), [kyros]: 'rise' });
 });
 
 test('dated public summary preserves history and distinguishes it from current tiers and ordering', () => {

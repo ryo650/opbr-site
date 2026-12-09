@@ -2,6 +2,14 @@ import type { Character } from "./type.ts";
 
 
 export const redCharacters: Record<string, Character> = {
+    "the-pirate-king-s-left-arm-scopper-gaban": {
+        id: "the-pirate-king-s-left-arm-scopper-gaban",
+        name: "The Pirate King's Left Arm Scopper Gaban",
+        image: "/characters/red/the-pirate-king-s-left-arm-scopper-gaban.webp",
+        grade: "bf",
+        element: "red",
+        role: "attacker"
+    },
     "the-iron-giant-emet": {
         id: "the-iron-giant-emet",
         name: "The Iron Giant Emet",
