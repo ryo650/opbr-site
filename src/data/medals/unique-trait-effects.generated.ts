@@ -5070,6 +5070,23 @@ export const uniqueTraitEffectsByMedalId: Readonly<Record<string, readonly Uniqu
       "unit": "percent",
       "originalText": "When attacking an enemy with Skill 2: Increase damage dealt by 5%."
     }
+  ],
+  "gaban": [],
+  "zoro-warriors-clothes": [
+    {
+      "effectId": "damage-dealt-increase",
+      "value": 5,
+      "unit": "percent",
+      "originalText": "When attacking an enemy with Skill 2: Increase damage dealt by 5%."
+    }
+  ],
+  "luffy-warriors-clothes": [
+    {
+      "effectId": "damage-received-reduction",
+      "value": 3,
+      "unit": "percent",
+      "originalText": "When your HP is 70% or more: Reduce damage received by 3%."
+    }
   ]
 };
 

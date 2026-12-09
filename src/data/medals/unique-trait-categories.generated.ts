@@ -2514,6 +2514,16 @@ export const uniqueTraitCategoryIdsByMedalId: Readonly<Record<string, readonly U
   "pacifista-mk-iii": [
     "damage-increase",
     "skill-2"
+  ],
+  "gaban": [
+    "hp-recovery"
+  ],
+  "zoro-warriors-clothes": [
+    "damage-increase",
+    "skill-2"
+  ],
+  "luffy-warriors-clothes": [
+    "damage-reduction"
   ]
 };
 

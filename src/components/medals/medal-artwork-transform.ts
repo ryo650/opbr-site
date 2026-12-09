@@ -19,6 +19,9 @@ const transformsByMedalId: Record<string, MedalArtworkTransform> = {
   "stussy-egghead": centeredTransform,
   emet: centeredTransform,
   "pacifista-mk-iii": centeredTransform,
+  gaban: centeredTransform,
+  "zoro-warriors-clothes": centeredTransform,
+  "luffy-warriors-clothes": centeredTransform,
 };
 
 export function getMedalArtworkTransform(medalId: string): MedalArtworkTransform {

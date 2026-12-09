@@ -20046,5 +20046,100 @@ export const medals = [
       "def",
       "crit"
     ]
+  },
+  {
+    "id": "gaban",
+    "name": "Gaban Medal",
+    "category": "character",
+    "uniqueTrait": "When performing a Perfect Dodge: Recover HP by 5%.",
+    "tags": [
+      {
+        "id": "elbaph",
+        "name": "Elbaph"
+      },
+      {
+        "id": "navigator",
+        "name": "Navigator"
+      },
+      {
+        "id": "roger-pirates-ex-roger-pirates",
+        "name": "Roger Pirates / Ex-Roger Pirates"
+      }
+    ],
+    "nativeTraits": [
+      "hp",
+      "def",
+      "crit"
+    ]
+  },
+  {
+    "id": "zoro-warriors-clothes",
+    "name": "Zoro (Warrior's Clothes) Medal",
+    "category": "event",
+    "uniqueTrait": "When attacking an enemy with Skill 2: Increase damage dealt by 5%.",
+    "tags": [
+      {
+        "id": "elbaph",
+        "name": "Elbaph"
+      },
+      {
+        "id": "straw-hat-pirates",
+        "name": "Straw Hat Pirates"
+      },
+      {
+        "id": "combatant",
+        "name": "Combatant"
+      },
+      {
+        "id": "great-grade-sword-wielder",
+        "name": "Great Grade Sword Wielder"
+      },
+      {
+        "id": "worst-generation",
+        "name": "Worst Generation"
+      }
+    ],
+    "nativeTraits": [
+      "hp",
+      "atk",
+      "def"
+    ]
+  },
+  {
+    "id": "luffy-warriors-clothes",
+    "name": "Luffy (Warrior's Clothes) Medal",
+    "category": "event",
+    "uniqueTrait": "When your HP is 70% or more: Reduce damage received by 3%.",
+    "tags": [
+      {
+        "id": "elbaph",
+        "name": "Elbaph"
+      },
+      {
+        "id": "straw-hat-pirates",
+        "name": "Straw Hat Pirates"
+      },
+      {
+        "id": "zoan",
+        "name": "Zoan"
+      },
+      {
+        "id": "captain",
+        "name": "Captain"
+      },
+      {
+        "id": "the-four-emperors",
+        "name": "The Four Emperors"
+      },
+      {
+        "id": "blood-brothers",
+        "name": "Blood Brothers"
+      }
+    ],
+    "nativeTraits": [
+      "hp",
+      "atk",
+      "def"
+    ]
   }
 ] as const satisfies readonly Medal[];
