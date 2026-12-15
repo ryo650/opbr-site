@@ -97,7 +97,9 @@ export const stGunkoGuide: CharacterGuide = {
   normalAttacks: [
     {
       label: "Normal Attack Combo",
+      video: "/character-guides/holy-knight-st-gunko/normal-global-trim.mp4",
       tips: [
+        "The official trailer excerpt shows part of an attack; the full combo is unconfirmed.",
         "The ordinary, unheld combo's full sequence, hitboxes, damage and timing have not been confirmed in live gameplay.",
         "Normal Attacks can still target Gunko during Arrow-Arrow state, so be mindful of opponents who specialize in Normal Attacks or remove enhanced states.",
       ],
