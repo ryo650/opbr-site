@@ -118,3 +118,5 @@
 @media (prefers-reduced-motion: reduce) {
   .toc { transition: none; }
 }
+/* Hide the captured white frame around the Gunko trailer clip. */
+.videoCrop { border-radius: 0; clip-path: inset(2.381% round 12px); transform: scale(1.05); }

@@ -49,7 +49,7 @@ export default function CharacterGuideVideo({ src, label }: { src: string; label
   return (
     <video
       ref={videoRef}
-      className={styles.video}
+      className={src === "/character-guides/holy-knight-st-gunko/normal-global-trim.mp4" ? `${styles.video} ${styles.videoCrop}` : styles.video}
       autoPlay
       muted
       loop
