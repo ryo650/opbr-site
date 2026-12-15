@@ -10,6 +10,10 @@ export type NewCharacterRelease = {
  */
 export const newCharacterReleases = [
   {
+    characterId: "holy-knight-st-gunko",
+    releaseDate: "2026-12-16",
+  },
+  {
     characterId: "the-five-elders-st-topman-warcury",
     releaseDate: "2026-10-21",
   },

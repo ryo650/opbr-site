@@ -27,6 +27,7 @@ export const siteUpdateCategoryLabels: Record<SiteUpdate["category"], string> = 
 
 // Only record additions available on the published site. See docs/site-updates.md.
 export const siteUpdates: readonly SiteUpdate[] = [
+  { id: "st-gunko-pre-release-guide", date: "2026-12-15", title: "St. Gunko pre-release guide added", category: "guide", featuredRank: 1, image: { src: "/characters/red/holy-knight-st-gunko.png", alt: "St. Gunko character artwork", width: 500, height: 500, kind: "character" }, description: "Explore the pre-release St. Gunko guide, including announced abilities, skill and SP Capture clips, predicted matchups, and gameplay tips.", links: [{ href: "/characters/holy-knight-st-gunko", label: "Read Gunko's guide" }] },
   {
     id: "lucci-shanks-buffs-tier-list-20261112",
     date: "2026-11-12",

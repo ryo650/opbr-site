@@ -2,6 +2,14 @@ import type { Character } from "./type.ts";
 
 
 export const redCharacters: Record<string, Character> = {
+    "holy-knight-st-gunko": {
+        id: "holy-knight-st-gunko",
+        name: "Holy Knight St. Gunko",
+        image: "/characters/red/holy-knight-st-gunko.png",
+        grade: "ex",
+        element: "red",
+        role: "runner",
+    },
     "the-pirate-king-s-left-arm-scopper-gaban": {
         id: "the-pirate-king-s-left-arm-scopper-gaban",
         name: "The Pirate King's Left Arm Scopper Gaban",
