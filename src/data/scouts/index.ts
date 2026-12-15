@@ -63,7 +63,10 @@ import { scoutThePirateKingSLeftArmScopperGaban20261228 } from "./the-pirate-kin
 
 import { scoutAnimalKingdomPiratesLeadPerformerKing20261216 } from "./animal-kingdom-pirates-lead-performer-king-20261216";
 
+import { scoutHolyKnightStGunko20261231 } from "./holy-knight-st-gunko-20261231";
+
 export const scouts = [
+    scoutHolyKnightStGunko20261231,
     scoutAnimalKingdomPiratesLeadPerformerKing20261216,
     scoutThePirateKingSLeftArmScopperGaban20261228,
     scoutTheBlueDorry20261210,
