@@ -20141,5 +20141,90 @@ export const medals = [
       "atk",
       "def"
     ]
+  },
+  {
+    "id": "st-shamrock-elbaph",
+    "name": "St. Shamrock (Elbaph) Medal",
+    "category": "event",
+    "uniqueTrait": "When you capture the Treasure: Reduce the cooldown time of Skill 2 by 8%.",
+    "tags": [
+      {
+        "id": "elbaph",
+        "name": "Elbaph"
+      },
+      {
+        "id": "holy-knight",
+        "name": "Holy Knight"
+      },
+      {
+        "id": "world-noble",
+        "name": "World Noble"
+      }
+    ],
+    "nativeTraits": [
+      "hp",
+      "atk",
+      "def"
+    ]
+  },
+  {
+    "id": "st-gunko-elbaph",
+    "name": "St. Gunko (Elbaph) Medal",
+    "category": "event",
+    "uniqueTrait": "When attacked by an enemy with the Element you are strong against: Reduce damage received by 3%.",
+    "tags": [
+      {
+        "id": "elbaph",
+        "name": "Elbaph"
+      },
+      {
+        "id": "holy-knight",
+        "name": "Holy Knight"
+      },
+      {
+        "id": "world-noble",
+        "name": "World Noble"
+      },
+      {
+        "id": "paramecia",
+        "name": "Paramecia"
+      }
+    ],
+    "nativeTraits": [
+      "hp",
+      "atk",
+      "def"
+    ]
+  },
+  {
+    "id": "st-gunko",
+    "name": "St. Gunko Medal",
+    "category": "character",
+    "uniqueTrait": "When your HP is 50% or less: Boost the cooldown reduction speed of dodge by 13%.",
+    "tags": [
+      {
+        "id": "elbaph",
+        "name": "Elbaph"
+      },
+      {
+        "id": "holy-knight",
+        "name": "Holy Knight"
+      },
+      {
+        "id": "world-noble",
+        "name": "World Noble"
+      },
+      {
+        "id": "paramecia",
+        "name": "Paramecia"
+      }
+    ],
+    "nativeTraits": [
+      "hp",
+      "atk"
+    ],
+    "statusReductions": [
+      "tremor"
+    ]
   }
 ] as const satisfies readonly Medal[];
