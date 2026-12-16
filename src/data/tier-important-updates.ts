@@ -521,8 +521,7 @@ const december9TierReorder: ImportantTierUpdate = {
   ],
 };
 
-export const importantTierUpdates: ImportantTierUpdate[] = [
-  {
+const december16GunkoReview: ImportantTierUpdate = {
     id: "2026-12-16-gunko-meta-tier-review",
     status: "published",
     publishedAt: "2026-12-16T16:53:37+09:00",
@@ -546,7 +545,24 @@ export const importantTierUpdates: ImportantTierUpdate[] = [
       { characterId: "blackbeard-pirates-kuzan", kind: "fall", fromTier: "B", toTier: "B" },
       { characterId: "the-four-emperors-marshall-d-teach", kind: "fall", fromTier: "B", toTier: "B" },
     ],
-  },
+};
+
+const december16WarcuryFollowUp: ImportantTierUpdate = {
+  id: "2026-12-16-warcury-zoro-sanji-follow-up",
+  status: "published",
+  publishedAt: "2026-12-16T19:27:09+09:00",
+  title: "December 16 Tier Review: Zoro & Sanji Up, Warcury Down",
+  summary: "Zoro & Sanji rise from A to S Tier and retain their Up assessment. Warcury moves from S to A with a Down assessment. Ju Peter is placed immediately after Zoro & Sanji in S Tier. All other assessments carry forward; these are relative evaluations, not official balance adjustments.",
+  changes: [
+    { characterId: "the-five-elders-st-topman-warcury", kind: "fall", fromTier: "S", toTier: "A" },
+    { characterId: "the-wings-zoro-sanji", kind: "rise", fromTier: "A", toTier: "S" },
+    ...december16GunkoReview.changes.filter(({ characterId }) => characterId !== "the-wings-zoro-sanji"),
+  ],
+};
+
+export const importantTierUpdates: ImportantTierUpdate[] = [
+  december16WarcuryFollowUp,
+  december16GunkoReview,
   december9TierReorder,
   december7TierReorder,
   november24TierReorder,
