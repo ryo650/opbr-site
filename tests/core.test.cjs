@@ -22,6 +22,7 @@ const {
 const { getScoutStatus } = require('../src/lib/scout-status');
 const {
   characterUsageSnapshots,
+  provisionalCharacterUsageSnapshots,
   createCharacterUsageRanking,
   processCharacterUsageSnapshots,
   filterSnapshotsByRange,
@@ -861,4 +862,58 @@ test('270M Akainu Step 1 registration matches the source rate table', () => {
   }
   assert.equal(scout.endAt, '2026-10-27T13:59:59+09:00');
   assert.ok(fs.existsSync(path.join(__dirname, '../public', scout.bannerImg)));
+});
+
+
+test('December 16 global league observation is published with provisional status, 200 slots and Bonney evidence', () => {
+  const entry = provisionalCharacterUsageSnapshots.find(({ snapshot }) => snapshot.date === '2026-12-16');
+  assert.ok(entry);
+  const { snapshot, source } = entry;
+  assert.equal(snapshot.targetPlayers, 100);
+  assert.equal(source.status, 'provisional');
+  assert.equal(source.region, 'global');
+  assert.deepEqual(source.rankRange, [1, 100]);
+  assert.deepEqual(source.partySlots, ['Main', 'Sub']);
+  assert.equal(source.supportExcluded, true);
+  assert.equal(Object.keys(snapshot.usage).length, 30);
+  assert.ok(Object.entries(snapshot.usage).every(([id, count]) => characters[id] && Number.isInteger(count) && count > 0));
+  const matchedSlots = Object.values(snapshot.usage).reduce((sum, count) => sum + count, 0);
+  assert.equal(matchedSlots, 200);
+  assert.deepEqual(source.unresolved, []);
+  assert.equal(matchedSlots, source.observedSlots);
+  const resolution = source.abbreviationResolution;
+  assert.equal(resolution.sourceName, 'Free / Jewelry Bonney');
+  assert.equal(resolution.characterId, 'future-where-i-m-the-most-free-jewelry-bonney');
+  assert.equal(resolution.status, 'provisionally-matched');
+  assert.equal(resolution.count, 7);
+  assert.deepEqual(resolution.recheckedRanks, [73, 75]);
+  assert.deepEqual(resolution.originalRecordConfirmedRanks, [61]);
+  assert.deepEqual(resolution.notIndividuallyRecheckedRanks, [17, 23, 28, 47]);
+  assert.deepEqual(resolution.existingFullNameRanks, [95]);
+  const abbreviatedRanks = [...resolution.recheckedRanks, ...resolution.originalRecordConfirmedRanks, ...resolution.notIndividuallyRecheckedRanks];
+  assert.equal(new Set(abbreviatedRanks).size, resolution.count);
+  assert.equal(resolution.combinedCount, resolution.count + resolution.existingFullNameRanks.length);
+  assert.equal(snapshot.usage[resolution.characterId], resolution.combinedCount);
+  assert.equal(source.observedSlots, snapshot.targetPlayers * 2);
+  assert.equal(snapshot.usage['future-where-i-m-the-most-free-jewelry-bonney'], 8);
+  assert.equal(snapshot.usage['holy-knight-st-gunko'], 36);
+  assert.ok(source.limitations.some(note => note.includes('rank 7')));
+  assert.equal(characterUsageSnapshots.filter(({ date }) => date === snapshot.date).length, 1);
+  const processed = processCharacterUsageSnapshots(characterUsageSnapshots);
+  const latest = processed.at(-1);
+  assert.equal(latest.date, snapshot.date);
+  assert.equal(latest.recordedSlots, 200);
+  assert.equal(latest.coverage, 100);
+  assert.equal(latest.effectivePlayerCount, 100);
+  assert.equal(latest.ranking.find(({ characterId }) => characterId === resolution.characterId).usageRate, 8);
+  assert.equal(latest.ranking[0].characterId, 'holy-knight-st-gunko');
+  assert.equal(latest.ranking[0].usageRate, 36);
+  const chart = buildChartData(processed, [resolution.characterId, 'holy-knight-st-gunko']);
+  assert.equal(chart.at(-1).date, snapshot.date);
+  assert.deepEqual(chart.at(-1).values[resolution.characterId], { count: 8, usageRate: 8 });
+  assert.deepEqual(chart.at(-1).values['holy-knight-st-gunko'], { count: 36, usageRate: 36 });
+  const page = fs.readFileSync(path.join(__dirname, '../src/app/(mainPages)/character-usage/page.tsx'), 'utf8');
+  assert.match(page, /Provisional data/);
+  assert.match(page, /source\.limitations\.join/);
+  assert.match(page, /Data coverage measures recorded slots, not verification/);
 });
