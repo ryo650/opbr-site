@@ -865,7 +865,7 @@ test('270M Akainu Step 1 registration matches the source rate table', () => {
 });
 
 
-test('December 16 global league observation remains provisional with 200 assigned slots and Bonney evidence', () => {
+test('December 16 global league observation is published with provisional status, 200 slots and Bonney evidence', () => {
   const entry = provisionalCharacterUsageSnapshots.find(({ snapshot }) => snapshot.date === '2026-12-16');
   assert.ok(entry);
   const { snapshot, source } = entry;
@@ -898,5 +898,22 @@ test('December 16 global league observation remains provisional with 200 assigne
   assert.equal(snapshot.usage['future-where-i-m-the-most-free-jewelry-bonney'], 8);
   assert.equal(snapshot.usage['holy-knight-st-gunko'], 36);
   assert.ok(source.limitations.some(note => note.includes('rank 7')));
-  assert.ok(!characterUsageSnapshots.some(({ date }) => date === snapshot.date));
+  assert.equal(characterUsageSnapshots.filter(({ date }) => date === snapshot.date).length, 1);
+  const processed = processCharacterUsageSnapshots(characterUsageSnapshots);
+  const latest = processed.at(-1);
+  assert.equal(latest.date, snapshot.date);
+  assert.equal(latest.recordedSlots, 200);
+  assert.equal(latest.coverage, 100);
+  assert.equal(latest.effectivePlayerCount, 100);
+  assert.equal(latest.ranking.find(({ characterId }) => characterId === resolution.characterId).usageRate, 8);
+  assert.equal(latest.ranking[0].characterId, 'holy-knight-st-gunko');
+  assert.equal(latest.ranking[0].usageRate, 36);
+  const chart = buildChartData(processed, [resolution.characterId, 'holy-knight-st-gunko']);
+  assert.equal(chart.at(-1).date, snapshot.date);
+  assert.deepEqual(chart.at(-1).values[resolution.characterId], { count: 8, usageRate: 8 });
+  assert.deepEqual(chart.at(-1).values['holy-knight-st-gunko'], { count: 36, usageRate: 36 });
+  const page = fs.readFileSync(path.join(__dirname, '../src/app/(mainPages)/character-usage/page.tsx'), 'utf8');
+  assert.match(page, /Provisional data/);
+  assert.match(page, /source\.limitations\.join/);
+  assert.match(page, /Data coverage measures recorded slots, not verification/);
 });
