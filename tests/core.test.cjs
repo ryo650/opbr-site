@@ -865,7 +865,7 @@ test('270M Akainu Step 1 registration matches the source rate table', () => {
 });
 
 
-test('December 16 global league observation remains provisional with 7 unassigned slots', () => {
+test('December 16 global league observation remains provisional with 200 assigned slots and Bonney evidence', () => {
   const entry = provisionalCharacterUsageSnapshots.find(({ snapshot }) => snapshot.date === '2026-12-16');
   assert.ok(entry);
   const { snapshot, source } = entry;
@@ -878,11 +878,24 @@ test('December 16 global league observation remains provisional with 7 unassigne
   assert.equal(Object.keys(snapshot.usage).length, 30);
   assert.ok(Object.entries(snapshot.usage).every(([id, count]) => characters[id] && Number.isInteger(count) && count > 0));
   const matchedSlots = Object.values(snapshot.usage).reduce((sum, count) => sum + count, 0);
-  assert.equal(matchedSlots, 193);
-  assert.deepEqual(source.unresolved, [{ sourceName: 'Free / Jewelry Bonney', count: 7 }]);
-  assert.equal(matchedSlots + source.unresolved.reduce((sum, row) => sum + row.count, 0), source.observedSlots);
+  assert.equal(matchedSlots, 200);
+  assert.deepEqual(source.unresolved, []);
+  assert.equal(matchedSlots, source.observedSlots);
+  const resolution = source.abbreviationResolution;
+  assert.equal(resolution.sourceName, 'Free / Jewelry Bonney');
+  assert.equal(resolution.characterId, 'future-where-i-m-the-most-free-jewelry-bonney');
+  assert.equal(resolution.status, 'provisionally-matched');
+  assert.equal(resolution.count, 7);
+  assert.deepEqual(resolution.recheckedRanks, [73, 75]);
+  assert.deepEqual(resolution.originalRecordConfirmedRanks, [61]);
+  assert.deepEqual(resolution.notIndividuallyRecheckedRanks, [17, 23, 28, 47]);
+  assert.deepEqual(resolution.existingFullNameRanks, [95]);
+  const abbreviatedRanks = [...resolution.recheckedRanks, ...resolution.originalRecordConfirmedRanks, ...resolution.notIndividuallyRecheckedRanks];
+  assert.equal(new Set(abbreviatedRanks).size, resolution.count);
+  assert.equal(resolution.combinedCount, resolution.count + resolution.existingFullNameRanks.length);
+  assert.equal(snapshot.usage[resolution.characterId], resolution.combinedCount);
   assert.equal(source.observedSlots, snapshot.targetPlayers * 2);
-  assert.equal(snapshot.usage['future-where-i-m-the-most-free-jewelry-bonney'], 1);
+  assert.equal(snapshot.usage['future-where-i-m-the-most-free-jewelry-bonney'], 8);
   assert.equal(snapshot.usage['holy-knight-st-gunko'], 36);
   assert.ok(source.limitations.some(note => note.includes('rank 7')));
   assert.ok(!characterUsageSnapshots.some(({ date }) => date === snapshot.date));
