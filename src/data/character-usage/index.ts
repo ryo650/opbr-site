@@ -9,7 +9,7 @@ import { characterUsage20261010 } from "./snapshots/2026-10-10";
 
 import { characterUsage20261216, characterUsage20261216Source } from "./snapshots/2026-12-16";
 
-// Provisional observations are registered separately and excluded from public analytics.
+// Provisional provenance is kept separately. Public inclusion is explicitly listed below.
 export const provisionalCharacterUsageSnapshots = [
   { snapshot: characterUsage20261216, source: characterUsage20261216Source },
 ] as const;
@@ -23,6 +23,7 @@ export const characterUsageSnapshots = [
   characterUsage20260919,
   characterUsage20260926,
   characterUsage20261010,
+  characterUsage20261216, // Editorially approved for display with a provisional notice.
 ].sort(
   (a, b) =>
     new Date(a.date).getTime() -
