@@ -17,6 +17,7 @@ type TierRow = {
 // December 7 moves white Shanks out of the rankings and updates B Tier.
 // December 9 adds Gaban to A, places Kyros first in B, and moves S-Bear to the end of B.
 // December 16 Gunko meta review: screenshot order, with the requested B/C follow-ups.
+// December 16 follow-up swaps Warcury and Zoro & Sanji, placing Ju Peter directly after Zoro & Sanji.
 export const tierList: TierRow[] = [
   { tier: "god", colorClass: "god", hidden: true, characterIds: [] },
   {
@@ -32,8 +33,8 @@ export const tierList: TierRow[] = [
     colorClass: "S",
     characterIds: [
       "flame-emperor-sabo",
+      "the-wings-zoro-sanji",
       "the-five-elders-st-shepherd-ju-peter",
-      "the-five-elders-st-topman-warcury",
       "the-four-emperors-monkey-d-luffy",
     ],
   },
@@ -43,7 +44,7 @@ export const tierList: TierRow[] = [
     characterIds: [
       "winner-island-trafalgar-law",
       "future-where-i-m-the-most-free-jewelry-bonney",
-      "the-wings-zoro-sanji",
+      "the-five-elders-st-topman-warcury",
       "ama-no-murakumo-sword-kizaru",
       "great-pirate-edward-newgate",
       "the-five-elders-st-marcus-mars",
