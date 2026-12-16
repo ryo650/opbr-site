@@ -5087,6 +5087,30 @@ export const uniqueTraitEffectsByMedalId: Readonly<Record<string, readonly Uniqu
       "unit": "percent",
       "originalText": "When your HP is 70% or more: Reduce damage received by 3%."
     }
+  ],
+  "st-shamrock-elbaph": [
+    {
+      "effectId": "skill2-cooldown-reduction-speed",
+      "value": 8,
+      "unit": "percent",
+      "originalText": "When you capture the Treasure: Reduce the cooldown time of Skill 2 by 8%."
+    }
+  ],
+  "st-gunko-elbaph": [
+    {
+      "effectId": "damage-received-reduction",
+      "value": 3,
+      "unit": "percent",
+      "originalText": "When attacked by an enemy with the Element you are strong against: Reduce damage received by 3%."
+    }
+  ],
+  "st-gunko": [
+    {
+      "effectId": "dodge-cooldown-reduction-speed",
+      "value": 13,
+      "unit": "percent",
+      "originalText": "When your HP is 50% or less: Boost the cooldown reduction speed of dodge by 13%."
+    }
   ]
 };
 

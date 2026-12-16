@@ -2524,6 +2524,16 @@ export const uniqueTraitCategoryIdsByMedalId: Readonly<Record<string, readonly U
   ],
   "luffy-warriors-clothes": [
     "damage-reduction"
+  ],
+  "st-shamrock-elbaph": [
+    "cooldown",
+    "skill-2"
+  ],
+  "st-gunko-elbaph": [
+    "damage-reduction"
+  ],
+  "st-gunko": [
+    "cooldown"
   ]
 };
 
