@@ -22,6 +22,7 @@ const {
 const { getScoutStatus } = require('../src/lib/scout-status');
 const {
   characterUsageSnapshots,
+  provisionalCharacterUsageSnapshots,
   createCharacterUsageRanking,
   processCharacterUsageSnapshots,
   filterSnapshotsByRange,
@@ -861,4 +862,28 @@ test('270M Akainu Step 1 registration matches the source rate table', () => {
   }
   assert.equal(scout.endAt, '2026-10-27T13:59:59+09:00');
   assert.ok(fs.existsSync(path.join(__dirname, '../public', scout.bannerImg)));
+});
+
+
+test('December 16 global league observation remains provisional with 7 unassigned slots', () => {
+  const entry = provisionalCharacterUsageSnapshots.find(({ snapshot }) => snapshot.date === '2026-12-16');
+  assert.ok(entry);
+  const { snapshot, source } = entry;
+  assert.equal(snapshot.targetPlayers, 100);
+  assert.equal(source.status, 'provisional');
+  assert.equal(source.region, 'global');
+  assert.deepEqual(source.rankRange, [1, 100]);
+  assert.deepEqual(source.partySlots, ['Main', 'Sub']);
+  assert.equal(source.supportExcluded, true);
+  assert.equal(Object.keys(snapshot.usage).length, 30);
+  assert.ok(Object.entries(snapshot.usage).every(([id, count]) => characters[id] && Number.isInteger(count) && count > 0));
+  const matchedSlots = Object.values(snapshot.usage).reduce((sum, count) => sum + count, 0);
+  assert.equal(matchedSlots, 193);
+  assert.deepEqual(source.unresolved, [{ sourceName: 'Free / Jewelry Bonney', count: 7 }]);
+  assert.equal(matchedSlots + source.unresolved.reduce((sum, row) => sum + row.count, 0), source.observedSlots);
+  assert.equal(source.observedSlots, snapshot.targetPlayers * 2);
+  assert.equal(snapshot.usage['future-where-i-m-the-most-free-jewelry-bonney'], 1);
+  assert.equal(snapshot.usage['holy-knight-st-gunko'], 36);
+  assert.ok(source.limitations.some(note => note.includes('rank 7')));
+  assert.ok(!characterUsageSnapshots.some(({ date }) => date === snapshot.date));
 });
