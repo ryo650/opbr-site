@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { getImportantTierUpdateState } = require('../src/lib/tier-important-updates');
 const { importantTierUpdates } = require('../src/data/tier-important-updates');
 const { tierList, visibleTierList } = require('../src/data/tierList');
-const { tierListOctober10, tierListBeforeOctober22Reorder, tierListOctober22, tierListNovember4, tierListNovember15, tierListNovember19, tierListNovember24, tierListDecember7, tierListDecember9 } = require('../src/data/tier-list-archive');
+const { tierListOctober10, tierListBeforeOctober22Reorder, tierListOctober22, tierListNovember4, tierListNovember15, tierListNovember19, tierListNovember24, tierListDecember7, tierListDecember9, tierListDecember16Gunko } = require('../src/data/tier-list-archive');
 const { characters } = require('../src/data/characters');
 const { demoUpdate, demoNow, getDemoScenario } = require('./fixtures/tier-important-updates');
 const day = 24 * 60 * 60 * 1000;
@@ -735,14 +735,14 @@ test('December 16 Gunko ranking follows the screenshot and explicit editorial ch
       "naval-science-team-battle-weapon-pacifista-mk-iii"
     ]
   };
-  assert.deepEqual(Object.fromEntries(visibleTierList.map(({tier, characterIds}) => [tier, characterIds])), expected);
-  assert.equal(tierList.find(({tier}) => tier === 'D').hidden, true);
-  assert.deepEqual(tierList.find(({tier}) => tier === 'D').characterIds, []);
-  const ids = tierList.flatMap(({characterIds}) => characterIds);
+  assert.deepEqual(Object.fromEntries(tierListDecember16Gunko.filter(row => !row.hidden && row.characterIds.length > 0).map(({tier, characterIds}) => [tier, characterIds])), expected);
+  assert.equal(tierListDecember16Gunko.find(({tier}) => tier === 'D').hidden, true);
+  assert.deepEqual(tierListDecember16Gunko.find(({tier}) => tier === 'D').characterIds, []);
+  const ids = tierListDecember16Gunko.flatMap(({characterIds}) => characterIds);
   assert.equal(new Set(ids).size, ids.length);
   assert.ok(ids.every(id => characters[id]));
   const event = importantTierUpdates.find(({id}) => id === '2026-12-16-gunko-meta-tier-review');
-  const result = state(importantTierUpdates, Date.parse(event.publishedAt), tierList);
+  const result = state(importantTierUpdates, Date.parse(event.publishedAt), tierListDecember16Gunko);
   assert.equal(result.update, event);
   assert.deepEqual(Object.fromEntries(Object.entries(result.badges).map(([id, badge]) => [id, badge.kind])), {
     "holy-knight-st-gunko": "new",
@@ -762,4 +762,28 @@ test('December 16 Gunko ranking follows the screenshot and explicit editorial ch
     "blackbeard-pirates-kuzan": "fall",
     "the-four-emperors-marshall-d-teach": "fall"
   });
+});
+
+test('December 16 follow-up swaps Warcury and Zoro & Sanji and places Ju Peter immediately after them', () => {
+  const expected = structuredClone(tierListDecember16Gunko);
+  const s = expected.find(row => row.tier === 'S').characterIds;
+  const a = expected.find(row => row.tier === 'A').characterIds;
+  const warcury = 'the-five-elders-st-topman-warcury';
+  const wings = 'the-wings-zoro-sanji';
+  const peter = 'the-five-elders-st-shepherd-ju-peter';
+  s[s.indexOf(warcury)] = wings;
+  a[a.indexOf(wings)] = warcury;
+  s.splice(s.indexOf(peter), 1);
+  s.splice(s.indexOf(wings) + 1, 0, peter);
+  assert.deepEqual(tierList, expected);
+  const event = importantTierUpdates.find(({id}) => id === '2026-12-16-warcury-zoro-sanji-follow-up');
+  const start = Date.parse(event.publishedAt);
+  const before = state(importantTierUpdates, start - 1, tierListDecember16Gunko);
+  const after = state(importantTierUpdates, start, tierList);
+  const kinds = badges => Object.fromEntries(Object.entries(badges).map(([id, badge]) => [id, badge.kind]));
+  assert.equal(after.update, event);
+  assert.deepEqual(kinds(after.badges), { ...kinds(before.badges), [warcury]: 'fall', [wings]: 'rise' });
+  assert.equal(after.currentTiers[wings], 'S');
+  assert.equal(after.currentTiers[warcury], 'A');
+  assert.equal(after.badges[peter], undefined);
 });

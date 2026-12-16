@@ -609,3 +609,80 @@ export const tierListDecember9 = [
   },
   { tier: "D", colorClass: "D", hidden: true, characterIds: [] },
 ];
+
+// Snapshot of the original December 16 Gunko placements before the same-day follow-up.
+export const tierListDecember16Gunko = [
+  { tier: "god", colorClass: "god", hidden: true, characterIds: [] },
+  {
+    tier: "SS",
+    colorClass: "SS",
+    characterIds: [
+      "holy-knight-st-gunko",
+      "awakened-form-rob-lucci",
+    ],
+  },
+  {
+    tier: "S",
+    colorClass: "S",
+    characterIds: [
+      "flame-emperor-sabo",
+      "the-five-elders-st-shepherd-ju-peter",
+      "the-five-elders-st-topman-warcury",
+      "the-four-emperors-monkey-d-luffy",
+    ],
+  },
+  {
+    tier: "A",
+    colorClass: "A",
+    characterIds: [
+      "winner-island-trafalgar-law",
+      "future-where-i-m-the-most-free-jewelry-bonney",
+      "the-wings-zoro-sanji",
+      "ama-no-murakumo-sword-kizaru",
+      "great-pirate-edward-newgate",
+      "the-five-elders-st-marcus-mars",
+      "animal-kingdom-pirates-lead-performer-king",
+    ],
+  },
+  {
+    tier: "B",
+    colorClass: "B",
+    characterIds: [
+      "battle-of-monsters-on-onigashima-kaido",
+      "father-and-daughter-kuma-bonny",
+      "unexpected-collaboration-rob-lucci",
+      "film-z-zephyr",
+      "seraphim-s-snake",
+      "the-five-elders-st-ethanbaron-v-nusjuro",
+      "film-red-shanks",
+      "great-pirate-gol-d-roger",
+      "the-pirate-king-s-left-arm-scopper-gaban",
+      "the-four-emperors-marshall-d-teach",
+      "blackbeard-pirates-kuzan",
+      "vegapunk-s-spy-stussy",
+      "asl-ace-sabo-luffy",
+      "egghead-tony-tony-chopper",
+    ],
+  },
+  {
+    tier: "C",
+    colorClass: "C",
+    characterIds: [
+      "the-five-elders-st-jaygarcia-saturn",
+      "unexpected-collaboration-kaku",
+      "egghead-sanji",
+      "navy-hq-fleet-admiral-akainu",
+      "happy-halloween-uta",
+      "kaido-s-son-yamato",
+      "germa-66-vinsmoke-niji",
+      "daimyo-of-kuri-kozuki-oden",
+      "the-iron-giant-emet",
+      "the-blue-dorry",
+      "the-red-broggy",
+      "seraphim-s-shark",
+      "punk-02-lilith",
+      "naval-science-team-battle-weapon-pacifista-mk-iii",
+    ],
+  },
+  { tier: "D", colorClass: "D", hidden: true, characterIds: [] },
+];
