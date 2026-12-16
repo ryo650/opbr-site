@@ -1,7 +1,8 @@
 import type { CharacterUsageSnapshot } from "../type";
 
 // Global League Score Ranking, ranks 1–100, Party Details Main/Sub only.
-// 200 slots were observed; 193 are matched to the current character catalog.
+// 200 slots were observed and provisionally assigned to 30 catalog IDs.
+// The seven abbreviated Bonney entries include four that were not individually rechecked.
 // This entire snapshot is provisional: the rank-7 profile-to-rank link is unverified.
 // Keep out of characterUsageSnapshots (public analytics) pending editorial approval.
 export const characterUsage20261216 = {
@@ -26,7 +27,7 @@ export const characterUsage20261216 = {
     "father-and-daughter-kuma-bonny": 2,
     "the-five-elders-st-ethanbaron-v-nusjuro": 2,
     "the-four-emperors-marshall-d-teach": 2,
-    "future-where-i-m-the-most-free-jewelry-bonney": 1,
+    "future-where-i-m-the-most-free-jewelry-bonney": 8,
     "happy-halloween-uta": 1,
     "veau-vengeance-sanji": 1,
     "legendary-gladiator-kyros": 1,
@@ -41,7 +42,7 @@ export const characterUsage20261216 = {
   },
 } satisfies CharacterUsageSnapshot;
 
-// Provenance and unresolved counts are preserved outside the standard usage map.
+// Provenance and the provisional abbreviation mapping are preserved outside the usage map.
 export const characterUsage20261216Source = {
   status: "provisional",
   region: "global",
@@ -55,12 +56,22 @@ export const characterUsage20261216Source = {
   partySlots: ["Main", "Sub"],
   supportExcluded: true,
   observedSlots: 200,
-  unresolved: [
-    { sourceName: "Free / Jewelry Bonney", count: 7 },
-  ],
+  unresolved: [],
+  abbreviationResolution: {
+    sourceName: "Free / Jewelry Bonney",
+    characterId: "future-where-i-m-the-most-free-jewelry-bonney",
+    count: 7,
+    status: "provisionally-matched",
+    recheckedRanks: [73, 75],
+    originalRecordConfirmedRanks: [61],
+    notIndividuallyRecheckedRanks: [17, 23, 28, 47],
+    existingFullNameRanks: [95],
+    combinedCount: 8,
+    evidence: "Owner clarification: Free is an abbreviation of the title's ending. Party Details for ranks 73 and 75 were rechecked, and the original inspection record confirms rank 61. The other four abbreviated entries were provisionally assigned to the same character without individual rechecks.",
+  },
   limitations: [
     "Leaderboard ranks may have changed during observation.",
     "The profile-to-rank association for rank 7 was not verified; the entire count is provisional.",
-    "Free / Jewelry Bonney has no exact catalog match and is intentionally unassigned, distinct from Future Where I'm the Most Free / Jewelry Bonney.",
+    "Four abbreviated Bonney slots (ranks 17, 23, 28 and 47) were not individually rechecked; their assignment remains provisional.",
   ],
 } as const;
