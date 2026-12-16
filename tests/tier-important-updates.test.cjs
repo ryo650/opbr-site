@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { getImportantTierUpdateState } = require('../src/lib/tier-important-updates');
 const { importantTierUpdates } = require('../src/data/tier-important-updates');
 const { tierList, visibleTierList } = require('../src/data/tierList');
-const { tierListOctober10, tierListBeforeOctober22Reorder, tierListOctober22, tierListNovember4, tierListNovember15, tierListNovember19, tierListNovember24, tierListDecember7 } = require('../src/data/tier-list-archive');
+const { tierListOctober10, tierListBeforeOctober22Reorder, tierListOctober22, tierListNovember4, tierListNovember15, tierListNovember19, tierListNovember24, tierListDecember7, tierListDecember9 } = require('../src/data/tier-list-archive');
 const { characters } = require('../src/data/characters');
 const { demoUpdate, demoNow, getDemoScenario } = require('./fixtures/tier-important-updates');
 const day = 24 * 60 * 60 * 1000;
@@ -626,12 +626,12 @@ test('December 9 places Gaban after Nusjuro, raises Kyros, and moves S-Bear to t
   bTier.splice(bTier.indexOf(sBear), 1);
   bTier.unshift(kyros);
   bTier.push(sBear);
-  assert.deepEqual(tierList, expected);
+  assert.deepEqual(tierListDecember9, expected);
 
   const update = importantTierUpdates.find(({ id }) => id === '2026-12-09-tier-list-gaban-kyros');
   const start = Date.parse(update.publishedAt);
   const previous = state(importantTierUpdates, start - 1, tierListDecember7);
-  const current = state(importantTierUpdates, start, tierList);
+  const current = state(importantTierUpdates, start, tierListDecember9);
   const markerKinds = (badges) => Object.fromEntries(Object.entries(badges).map(([id, badge]) => [id, badge.kind]));
   assert.equal(current.update, update);
   assert.deepEqual(markerKinds(current.badges), { ...markerKinds(previous.badges), [kyros]: 'rise' });
@@ -678,4 +678,88 @@ test('dated public summary preserves history and distinguishes it from current t
     assert.match(html, /At publication: A. Current tier: B/);
     if (compact) assert.match(html, /8 Up · 7 Down · 2 New/);
   }
+});
+
+
+test('December 16 Gunko ranking follows the screenshot and explicit editorial changes', () => {
+  const expected = {
+    "SS": [
+      "holy-knight-st-gunko",
+      "awakened-form-rob-lucci"
+    ],
+    "S": [
+      "flame-emperor-sabo",
+      "the-five-elders-st-shepherd-ju-peter",
+      "the-five-elders-st-topman-warcury",
+      "the-four-emperors-monkey-d-luffy"
+    ],
+    "A": [
+      "winner-island-trafalgar-law",
+      "future-where-i-m-the-most-free-jewelry-bonney",
+      "the-wings-zoro-sanji",
+      "ama-no-murakumo-sword-kizaru",
+      "great-pirate-edward-newgate",
+      "the-five-elders-st-marcus-mars",
+      "animal-kingdom-pirates-lead-performer-king"
+    ],
+    "B": [
+      "battle-of-monsters-on-onigashima-kaido",
+      "father-and-daughter-kuma-bonny",
+      "unexpected-collaboration-rob-lucci",
+      "film-z-zephyr",
+      "seraphim-s-snake",
+      "the-five-elders-st-ethanbaron-v-nusjuro",
+      "film-red-shanks",
+      "great-pirate-gol-d-roger",
+      "the-pirate-king-s-left-arm-scopper-gaban",
+      "the-four-emperors-marshall-d-teach",
+      "blackbeard-pirates-kuzan",
+      "vegapunk-s-spy-stussy",
+      "asl-ace-sabo-luffy",
+      "egghead-tony-tony-chopper"
+    ],
+    "C": [
+      "the-five-elders-st-jaygarcia-saturn",
+      "unexpected-collaboration-kaku",
+      "egghead-sanji",
+      "navy-hq-fleet-admiral-akainu",
+      "happy-halloween-uta",
+      "kaido-s-son-yamato",
+      "germa-66-vinsmoke-niji",
+      "daimyo-of-kuri-kozuki-oden",
+      "the-iron-giant-emet",
+      "the-blue-dorry",
+      "the-red-broggy",
+      "seraphim-s-shark",
+      "punk-02-lilith",
+      "naval-science-team-battle-weapon-pacifista-mk-iii"
+    ]
+  };
+  assert.deepEqual(Object.fromEntries(visibleTierList.map(({tier, characterIds}) => [tier, characterIds])), expected);
+  assert.equal(tierList.find(({tier}) => tier === 'D').hidden, true);
+  assert.deepEqual(tierList.find(({tier}) => tier === 'D').characterIds, []);
+  const ids = tierList.flatMap(({characterIds}) => characterIds);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.ok(ids.every(id => characters[id]));
+  const event = importantTierUpdates.find(({id}) => id === '2026-12-16-gunko-meta-tier-review');
+  const result = state(importantTierUpdates, Date.parse(event.publishedAt), tierList);
+  assert.equal(result.update, event);
+  assert.deepEqual(Object.fromEntries(Object.entries(result.badges).map(([id, badge]) => [id, badge.kind])), {
+    "holy-knight-st-gunko": "new",
+    "awakened-form-rob-lucci": "rise",
+    "the-four-emperors-monkey-d-luffy": "rise",
+    "the-wings-zoro-sanji": "rise",
+    "the-five-elders-st-marcus-mars": "rise",
+    "unexpected-collaboration-rob-lucci": "rise",
+    "film-z-zephyr": "rise",
+    "seraphim-s-snake": "rise",
+    "battle-of-monsters-on-onigashima-kaido": "rise",
+    "the-five-elders-st-jaygarcia-saturn": "rise",
+    "unexpected-collaboration-kaku": "rise",
+    "the-five-elders-st-ethanbaron-v-nusjuro": "fall",
+    "film-red-shanks": "fall",
+    "the-pirate-king-s-left-arm-scopper-gaban": "fall",
+    "blackbeard-pirates-kuzan": "fall",
+    "the-four-emperors-marshall-d-teach": "fall"
+  });
 });

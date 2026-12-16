@@ -522,6 +522,31 @@ const december9TierReorder: ImportantTierUpdate = {
 };
 
 export const importantTierUpdates: ImportantTierUpdate[] = [
+  {
+    id: "2026-12-16-gunko-meta-tier-review",
+    status: "published",
+    publishedAt: "2026-12-16T16:53:37+09:00",
+    title: "St. Gunko Meta: Tier List Update",
+    summary: "St. Gunko enters SS Tier. Following her arrival, ten characters receive Up assessments and five receive Down assessments. These are relative evaluations in the current meta, not official balance adjustments.",
+    changes: [
+      { characterId: "holy-knight-st-gunko", kind: "new", fromTier: null, toTier: "SS" },
+      { characterId: "awakened-form-rob-lucci", kind: "rise", fromTier: "SS", toTier: "SS" },
+      { characterId: "the-four-emperors-monkey-d-luffy", kind: "rise", fromTier: "A", toTier: "S" },
+      { characterId: "the-wings-zoro-sanji", kind: "rise", fromTier: "B", toTier: "A" },
+      { characterId: "the-five-elders-st-marcus-mars", kind: "rise", fromTier: "B", toTier: "A" },
+      { characterId: "unexpected-collaboration-rob-lucci", kind: "rise", fromTier: "B", toTier: "B" },
+      { characterId: "film-z-zephyr", kind: "rise", fromTier: null, toTier: "B" },
+      { characterId: "seraphim-s-snake", kind: "rise", fromTier: "B", toTier: "B" },
+      { characterId: "battle-of-monsters-on-onigashima-kaido", kind: "rise", fromTier: "B", toTier: "B" },
+      { characterId: "the-five-elders-st-jaygarcia-saturn", kind: "rise", fromTier: null, toTier: "C" },
+      { characterId: "unexpected-collaboration-kaku", kind: "rise", fromTier: null, toTier: "C" },
+      { characterId: "the-five-elders-st-ethanbaron-v-nusjuro", kind: "fall", fromTier: "A", toTier: "B" },
+      { characterId: "film-red-shanks", kind: "fall", fromTier: "S", toTier: "B" },
+      { characterId: "the-pirate-king-s-left-arm-scopper-gaban", kind: "fall", fromTier: "A", toTier: "B" },
+      { characterId: "blackbeard-pirates-kuzan", kind: "fall", fromTier: "B", toTier: "B" },
+      { characterId: "the-four-emperors-marshall-d-teach", kind: "fall", fromTier: "B", toTier: "B" },
+    ],
+  },
   december9TierReorder,
   december7TierReorder,
   november24TierReorder,
