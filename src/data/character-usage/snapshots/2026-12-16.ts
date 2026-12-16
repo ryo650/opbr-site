@@ -4,7 +4,7 @@ import type { CharacterUsageSnapshot } from "../type";
 // 200 slots were observed and provisionally assigned to 30 catalog IDs.
 // The seven abbreviated Bonney entries include four that were not individually rechecked.
 // This entire snapshot is provisional: the rank-7 profile-to-rank link is unverified.
-// Keep out of characterUsageSnapshots (public analytics) pending editorial approval.
+// Approved for public analytics with a visible provisional notice; not a verified final count.
 export const characterUsage20261216 = {
   date: "2026-12-16",
   targetPlayers: 100,
