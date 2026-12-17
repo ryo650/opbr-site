@@ -18,6 +18,7 @@ type TierRow = {
 // December 9 adds Gaban to A, places Kyros first in B, and moves S-Bear to the end of B.
 // December 16 Gunko meta review: screenshot order, with the requested B/C follow-ups.
 // December 16 follow-up swaps Warcury and Zoro & Sanji, placing Ju Peter directly after Zoro & Sanji.
+// December 17 follow-up: Lucci, Mars and Ju Peter lead S; Sabo closes S; White Nika leads A; Law and Kizaru move down.
 export const tierList: TierRow[] = [
   { tier: "god", colorClass: "god", hidden: true, characterIds: [] },
   {
@@ -25,30 +26,29 @@ export const tierList: TierRow[] = [
     colorClass: "SS",
     characterIds: [
       "holy-knight-st-gunko",
-      "awakened-form-rob-lucci",
     ],
   },
   {
     tier: "S",
     colorClass: "S",
     characterIds: [
-      "flame-emperor-sabo",
-      "the-wings-zoro-sanji",
+      "awakened-form-rob-lucci",
+      "the-five-elders-st-marcus-mars",
       "the-five-elders-st-shepherd-ju-peter",
-      "the-four-emperors-monkey-d-luffy",
+      "the-wings-zoro-sanji",
+      "flame-emperor-sabo",
     ],
   },
   {
     tier: "A",
     colorClass: "A",
     characterIds: [
-      "winner-island-trafalgar-law",
+      "the-four-emperors-monkey-d-luffy",
       "future-where-i-m-the-most-free-jewelry-bonney",
       "the-five-elders-st-topman-warcury",
-      "ama-no-murakumo-sword-kizaru",
       "great-pirate-edward-newgate",
-      "the-five-elders-st-marcus-mars",
       "animal-kingdom-pirates-lead-performer-king",
+      "winner-island-trafalgar-law",
     ],
   },
   {
@@ -57,6 +57,7 @@ export const tierList: TierRow[] = [
     characterIds: [
       "battle-of-monsters-on-onigashima-kaido",
       "father-and-daughter-kuma-bonny",
+      "ama-no-murakumo-sword-kizaru",
       "unexpected-collaboration-rob-lucci",
       "film-z-zephyr",
       "seraphim-s-snake",

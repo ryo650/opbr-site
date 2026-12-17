@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { tierChangeLabels, type TierUpdateBadge as Badge } from "@/lib/tier-important-updates";
+import { getTierChangeLabel, type TierUpdateBadge as Badge } from "@/lib/tier-important-updates";
 import styles from "./TierUpdateBadge.module.css";
 
 export default function TierUpdateBadge({ badge, characterName, preview = false }: { badge: Badge; characterName: string; preview?: boolean }) {
@@ -19,7 +19,7 @@ export default function TierUpdateBadge({ badge, characterName, preview = false 
     return () => clearTimeout(timer);
   }, [badge.expiresAt, preview]);
   if (expired) return null;
-  const { label, symbol } = tierChangeLabels[badge.kind];
+  const { label, symbol } = getTierChangeLabel(badge);
   return (
     <span className={`${styles.frame} ${styles[badge.kind]}`}>
       {(badge.kind === "rise" || badge.kind === "fall") && (

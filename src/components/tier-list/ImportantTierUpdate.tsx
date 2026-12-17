@@ -2,14 +2,14 @@ import Image from "next/image";
 import CharacterGuideLink from "@/components/characters/CharacterGuideLink";
 import { characters } from "@/data/characters";
 import type { ImportantTierChange, ImportantTierUpdate as Update } from "@/data/tier-important-updates";
-import { tierChangeLabels } from "@/lib/tier-important-updates";
+import { getTierChangeLabel } from "@/lib/tier-important-updates";
 import styles from "./ImportantTierUpdate.module.css";
 import markerStyles from "./TierUpdateBadge.module.css";
 
 function Change({ change, currentTier, showReason = true }: { change: ImportantTierChange; currentTier?: string; showReason?: boolean }) {
   const character = characters[change.characterId];
   if (!character) return null;
-  const { symbol, label } = tierChangeLabels[change.kind];
+  const { symbol, label } = getTierChangeLabel(change);
   const changedSince = currentTier !== change.toTier;
   const sameTierRise = change.kind === "rise" && change.fromTier === change.toTier;
   const sameTierFall = change.kind === "fall" && change.fromTier === change.toTier;
