@@ -10,7 +10,15 @@ export const tierChangeLabels: Record<TierChangeKind, { symbol: string; label: s
 export type TierUpdateBadge = {
   kind: TierChangeKind;
   expiresAt: number;
+  retainedAssessment?: true;
 };
+
+export function getTierChangeLabel(change: Pick<TierUpdateBadge, "kind" | "retainedAssessment">) {
+  const base = tierChangeLabels[change.kind];
+  if (change.retainedAssessment && change.kind === "rise") return { ...base, label: "Up retained" };
+  if (change.retainedAssessment && change.kind === "fall") return { ...base, label: "Down retained" };
+  return base;
+}
 
 type RankingRow = { tier: string; characterIds: readonly string[] };
 const badgeLifetime = 14 * 24 * 60 * 60 * 1000;
@@ -36,7 +44,7 @@ export function getImportantTierUpdateState(
     for (const change of latest.event.changes) {
       // An old announcement must never imply a different current placement.
       if (currentTiers[change.characterId] === change.toTier) {
-        badges[change.characterId] = { kind: change.kind, expiresAt };
+        badges[change.characterId] = { kind: change.kind, expiresAt, ...(change.retainedAssessment ? { retainedAssessment: true } : {}) };
       }
     }
   }

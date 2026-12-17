@@ -7,6 +7,7 @@ export type ImportantTierChange = {
   fromTier: TierName | null; // null for a new entry or a rise from unranked
   toTier: TierName;
   reason?: string; // Optional editorial detail; never an official ranking
+  retainedAssessment?: true; // Explicitly preserve a directional marker despite an opposite tier movement.
 };
 
 export type ImportantTierUpdate = {
@@ -560,7 +561,25 @@ const december16WarcuryFollowUp: ImportantTierUpdate = {
   ],
 };
 
+const december17TierFollowUp: ImportantTierUpdate = {
+  id: "2026-12-17-gunko-meta-follow-up",
+  status: "published",
+  publishedAt: "2026-12-17T11:37:57+09:00",
+  title: "December 17 Tier Review: S Tier reorder, Kizaru and Law Down",
+  summary: "Awakened Form Rob Lucci moves to the top of S Tier and retains his Up assessment despite moving from SS to S. St. Marcus Mars follows with his Up marker, then Ju Peter and Zoro & Sanji. Flame Emperor Sabo receives a Down assessment and moves just ahead of White Nika, who keeps his Up marker at the end of S Tier. Winner Island Law moves to the end of A Tier and Kizaru moves immediately after Kuma & Bonney in B Tier; both receive Down assessments. All other markers carry forward. These are relative evaluations, not official balance adjustments.",
+  changes: [
+    { characterId: "ama-no-murakumo-sword-kizaru", kind: "fall", fromTier: "A", toTier: "B" },
+    { characterId: "winner-island-trafalgar-law", kind: "fall", fromTier: "A", toTier: "A" },
+    { characterId: "flame-emperor-sabo", kind: "fall", fromTier: "S", toTier: "S" },
+    { characterId: "awakened-form-rob-lucci", kind: "rise", fromTier: "SS", toTier: "S", retainedAssessment: true, reason: "Moves from SS to the top of S Tier while retaining the previously displayed Up assessment." },
+    ...december16WarcuryFollowUp.changes
+      .filter(({ characterId }) => characterId !== "awakened-form-rob-lucci")
+      .map((change) => change.characterId === "the-five-elders-st-marcus-mars" ? { ...change, toTier: "S" as const, reason: "Moves to S Tier and keeps the existing Up assessment." } : change),
+  ],
+};
+
 export const importantTierUpdates: ImportantTierUpdate[] = [
+  december17TierFollowUp,
   december16WarcuryFollowUp,
   december16GunkoReview,
   december9TierReorder,
