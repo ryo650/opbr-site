@@ -809,7 +809,8 @@ test('December 17 moves only requested placements and preserves assessment direc
   const moved = ['awakened-form-rob-lucci', 'the-five-elders-st-marcus-mars', 'the-five-elders-st-shepherd-ju-peter', 'flame-emperor-sabo', 'the-four-emperors-monkey-d-luffy', 'winner-island-trafalgar-law', 'ama-no-murakumo-sword-kizaru'];
   for (const row of expected) row.characterIds = row.characterIds.filter((id) => !moved.includes(id));
   rank('S').unshift('awakened-form-rob-lucci', 'the-five-elders-st-marcus-mars', 'the-five-elders-st-shepherd-ju-peter');
-  rank('S').push('flame-emperor-sabo', 'the-four-emperors-monkey-d-luffy');
+  rank('S').push('flame-emperor-sabo');
+  rank('A').unshift('the-four-emperors-monkey-d-luffy');
   rank('A').push('winner-island-trafalgar-law');
   rank('B').splice(rank('B').indexOf('father-and-daughter-kuma-bonny') + 1, 0, 'ama-no-murakumo-sword-kizaru');
   assert.deepEqual(tierList, expected);
@@ -827,6 +828,9 @@ test('December 17 moves only requested placements and preserves assessment direc
   assert.equal(after.badges['the-five-elders-st-shepherd-ju-peter'], undefined);
   assert.equal(after.badges['awakened-form-rob-lucci'].retainedAssessment, true);
   assert.equal(getTierChangeLabel(after.badges['awakened-form-rob-lucci']).label, 'Up retained');
+  assert.equal(after.badges['the-four-emperors-monkey-d-luffy'].retainedAssessment, true);
+  assert.equal(getTierChangeLabel(after.badges['the-four-emperors-monkey-d-luffy']).label, 'Up retained');
+  assert.equal(after.currentTiers['the-four-emperors-monkey-d-luffy'], 'A');
   assert.equal(after.currentTiers['awakened-form-rob-lucci'], 'S');
   assert.equal(after.currentTiers['the-five-elders-st-marcus-mars'], 'S');
   assert.equal(after.currentTiers['ama-no-murakumo-sword-kizaru'], 'B');
