@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { getImportantTierUpdateState, getTierChangeLabel } = require('../src/lib/tier-important-updates');
 const { importantTierUpdates } = require('../src/data/tier-important-updates');
 const { tierList, visibleTierList } = require('../src/data/tierList');
-const { tierListOctober10, tierListBeforeOctober22Reorder, tierListOctober22, tierListNovember4, tierListNovember15, tierListNovember19, tierListNovember24, tierListDecember7, tierListDecember9, tierListDecember16Gunko, tierListDecember16FollowUp } = require('../src/data/tier-list-archive');
+const { tierListOctober10, tierListBeforeOctober22Reorder, tierListOctober22, tierListNovember4, tierListNovember15, tierListNovember19, tierListNovember24, tierListDecember7, tierListDecember9, tierListDecember16Gunko, tierListDecember16FollowUp, tierListDecember17 } = require('../src/data/tier-list-archive');
 const { characters } = require('../src/data/characters');
 const { demoUpdate, demoNow, getDemoScenario } = require('./fixtures/tier-important-updates');
 const day = 24 * 60 * 60 * 1000;
@@ -686,7 +686,7 @@ test('dated public summary preserves history and distinguishes it from current t
     if (compact) assert.match(html, /8 Up · 7 Down · 2 New/);
   }
   const retainedUpdate = importantTierUpdates.find(({ id }) => id === '2026-12-17-gunko-meta-follow-up');
-  const retainedState = state(importantTierUpdates, Date.parse(retainedUpdate.publishedAt), tierList);
+  const retainedState = state(importantTierUpdates, Date.parse(retainedUpdate.publishedAt), tierListDecember17);
   const retainedHtml = renderToStaticMarkup(React.createElement(ImportantTierUpdate, { update: retainedUpdate, currentTiers: retainedState.currentTiers }));
   assert.match(retainedHtml, /Up retained/);
   assert.match(retainedHtml, /Moves from SS to the top of S Tier while retaining/);
@@ -813,15 +813,15 @@ test('December 17 moves only requested placements and preserves assessment direc
   rank('A').unshift('the-four-emperors-monkey-d-luffy');
   rank('A').push('winner-island-trafalgar-law');
   rank('B').splice(rank('B').indexOf('father-and-daughter-kuma-bonny') + 1, 0, 'ama-no-murakumo-sword-kizaru');
-  assert.deepEqual(tierList, expected);
-  const ids = tierList.flatMap(({ characterIds }) => characterIds);
+  assert.deepEqual(tierListDecember17, expected);
+  const ids = tierListDecember17.flatMap(({ characterIds }) => characterIds);
   assert.equal(new Set(ids).size, ids.length);
   assert.ok(ids.every(id => characters[id]));
   assert.equal(ids.length, tierListDecember16FollowUp.flatMap(({ characterIds }) => characterIds).length);
   const event = importantTierUpdates.find(({ id }) => id === '2026-12-17-gunko-meta-follow-up');
   const start = Date.parse(event.publishedAt);
   const before = state(importantTierUpdates, start - 1, tierListDecember16FollowUp);
-  const after = state(importantTierUpdates, start, tierList);
+  const after = state(importantTierUpdates, start, tierListDecember17);
   const kinds = badges => Object.fromEntries(Object.entries(badges).map(([id, badge]) => [id, badge.kind]));
   assert.equal(after.update, event);
   assert.deepEqual(kinds(after.badges), { ...kinds(before.badges), 'ama-no-murakumo-sword-kizaru': 'fall', 'winner-island-trafalgar-law': 'fall', 'flame-emperor-sabo': 'fall' });
@@ -835,5 +835,30 @@ test('December 17 moves only requested placements and preserves assessment direc
   assert.equal(after.currentTiers['the-five-elders-st-marcus-mars'], 'S');
   assert.equal(after.currentTiers['ama-no-murakumo-sword-kizaru'], 'B');
   assert.equal(after.currentTiers['winner-island-trafalgar-law'], 'A');
+  assert.deepEqual(state([event], start + 14 * day, tierListDecember17).badges, {});
+});
+
+test('December 18 swaps only Whitebeard and black Lucci while retaining all assessment directions', () => {
+  const expected = structuredClone(tierListDecember17);
+  const whitebeard = 'great-pirate-edward-newgate';
+  const lucci = 'unexpected-collaboration-rob-lucci';
+  const a = expected.find(({ tier }) => tier === 'A').characterIds;
+  const b = expected.find(({ tier }) => tier === 'B').characterIds;
+  a[a.indexOf(whitebeard)] = lucci;
+  b[b.indexOf(lucci)] = whitebeard;
+  assert.deepEqual(tierList, expected);
+  const event = importantTierUpdates.find(({ id }) => id === '2026-12-18-whitebeard-black-lucci-swap');
+  const start = Date.parse(event.publishedAt);
+  const before = state(importantTierUpdates, start - 1, tierListDecember17);
+  const after = state(importantTierUpdates, start, tierList);
+  const kinds = badges => Object.fromEntries(Object.entries(badges).map(([id, badge]) => [id, badge.kind]));
+  assert.equal(after.update, event);
+  assert.deepEqual(kinds(after.badges), kinds(before.badges));
+  assert.equal(after.currentTiers[lucci], 'A');
+  assert.equal(after.badges[lucci].kind, 'rise');
+  assert.equal(after.currentTiers[whitebeard], 'B');
+  assert.equal(after.badges[whitebeard], undefined);
+  assert.equal(after.badges['awakened-form-rob-lucci'].retainedAssessment, true);
+  assert.equal(after.badges['the-four-emperors-monkey-d-luffy'].retainedAssessment, true);
   assert.deepEqual(state(importantTierUpdates, start + 14 * day, tierList).badges, {});
 });

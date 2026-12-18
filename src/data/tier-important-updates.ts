@@ -579,7 +579,20 @@ const december17TierFollowUp: ImportantTierUpdate = {
   ],
 };
 
+const december18TierFollowUp: ImportantTierUpdate = {
+  id: "2026-12-18-whitebeard-black-lucci-swap",
+  status: "published",
+  publishedAt: "2026-12-18T23:48:25+09:00",
+  title: "December 18 Tier Review: Whitebeard and Rob Lucci swap",
+  summary: "Whitebeard and Unexpected Collaboration Rob Lucci exchange positions in A and B Tier. Rob Lucci retains his Up assessment in A Tier; Whitebeard remains without a marker in B Tier. All other placements and assessment directions carry forward. These are relative evaluations, not official balance adjustments.",
+  changes: december17TierFollowUp.changes.map((change) =>
+    change.characterId === "unexpected-collaboration-rob-lucci"
+      ? { ...change, toTier: "A" as const, reason: "Moves into Whitebeard's previous A Tier position and keeps his existing Up assessment." }
+      : change),
+};
+
 export const importantTierUpdates: ImportantTierUpdate[] = [
+  december18TierFollowUp,
   december17TierFollowUp,
   december16WarcuryFollowUp,
   december16GunkoReview,
