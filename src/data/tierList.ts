@@ -19,6 +19,7 @@ type TierRow = {
 // December 16 Gunko meta review: screenshot order, with the requested B/C follow-ups.
 // December 16 follow-up swaps Warcury and Zoro & Sanji, placing Ju Peter directly after Zoro & Sanji.
 // December 17 follow-up: Lucci, Mars and Ju Peter lead S; Sabo closes S; White Nika leads A; Law and Kizaru move down.
+// December 18 swaps Whitebeard and black Lucci, retaining all current assessment marks.
 export const tierList: TierRow[] = [
   { tier: "god", colorClass: "god", hidden: true, characterIds: [] },
   {
@@ -46,7 +47,7 @@ export const tierList: TierRow[] = [
       "the-four-emperors-monkey-d-luffy",
       "future-where-i-m-the-most-free-jewelry-bonney",
       "the-five-elders-st-topman-warcury",
-      "great-pirate-edward-newgate",
+      "unexpected-collaboration-rob-lucci",
       "animal-kingdom-pirates-lead-performer-king",
       "winner-island-trafalgar-law",
     ],
@@ -58,7 +59,7 @@ export const tierList: TierRow[] = [
       "battle-of-monsters-on-onigashima-kaido",
       "father-and-daughter-kuma-bonny",
       "ama-no-murakumo-sword-kizaru",
-      "unexpected-collaboration-rob-lucci",
+      "great-pirate-edward-newgate",
       "film-z-zephyr",
       "seraphim-s-snake",
       "the-five-elders-st-ethanbaron-v-nusjuro",
