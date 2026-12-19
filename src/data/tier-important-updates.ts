@@ -591,7 +591,17 @@ const december18TierFollowUp: ImportantTierUpdate = {
       : change),
 };
 
+const december19TierFollowUp: ImportantTierUpdate = {
+  id: "2026-12-19-b-tier-placement",
+  status: "published",
+  publishedAt: "2026-12-19T09:03:57+09:00",
+  title: "December 19 Tier Review: B Tier placements",
+  summary: "Nusjuro moves immediately before Whitebeard and Gaban immediately before Kuma & Bonney in B Tier. Both retain their Down assessments. Blue Pica and white Oden enter B Tier immediately before Stussy, in that order, without new assessment markers. All other placements and markers carry forward. These are relative evaluations, not official balance adjustments.",
+  changes: december18TierFollowUp.changes,
+};
+
 export const importantTierUpdates: ImportantTierUpdate[] = [
+  december19TierFollowUp,
   december18TierFollowUp,
   december17TierFollowUp,
   december16WarcuryFollowUp,
