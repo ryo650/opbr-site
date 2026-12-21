@@ -21,6 +21,7 @@ type TierRow = {
 // December 17 follow-up: Lucci, Mars and Ju Peter lead S; Sabo closes S; White Nika leads A; Law and Kizaru move down.
 // December 18 swaps Whitebeard and black Lucci, retaining all current assessment marks.
 // December 19 places Nusjuro and Gaban higher in B, adding blue Pica and white Oden before Stussy.
+// December 21 moves Kuzan immediately before Gaban and Nusjuro immediately before Kuma & Bonney in B.
 export const tierList: TierRow[] = [
   { tier: "god", colorClass: "god", hidden: true, characterIds: [] },
   {
@@ -58,17 +59,17 @@ export const tierList: TierRow[] = [
     colorClass: "B",
     characterIds: [
       "battle-of-monsters-on-onigashima-kaido",
+      "blackbeard-pirates-kuzan",
       "the-pirate-king-s-left-arm-scopper-gaban",
+      "the-five-elders-st-ethanbaron-v-nusjuro",
       "father-and-daughter-kuma-bonny",
       "ama-no-murakumo-sword-kizaru",
-      "the-five-elders-st-ethanbaron-v-nusjuro",
       "great-pirate-edward-newgate",
       "film-z-zephyr",
       "seraphim-s-snake",
       "film-red-shanks",
       "great-pirate-gol-d-roger",
       "the-four-emperors-marshall-d-teach",
-      "blackbeard-pirates-kuzan",
       "don-quixote-pirates-supreme-officer-pica",
       "heir-to-the-shogun-of-wano-kozuki-oden",
       "vegapunk-s-spy-stussy",
