@@ -600,7 +600,17 @@ const december19TierFollowUp: ImportantTierUpdate = {
   changes: december18TierFollowUp.changes,
 };
 
+const december21TierFollowUp: ImportantTierUpdate = {
+  id: "2026-12-21-kuzan-nusjuro-placement",
+  status: "published",
+  publishedAt: "2026-12-21T11:46:26+09:00",
+  title: "December 21 Tier Review: Kuzan and Nusjuro",
+  summary: "Kuzan moves immediately before Gaban in B Tier and his Down marker is removed. Nusjuro moves immediately before Kuma & Bonney in B Tier and retains his Down assessment. All other placements and markers carry forward. These are relative evaluations, not official balance adjustments.",
+  changes: december19TierFollowUp.changes.filter(({ characterId }) => characterId !== "blackbeard-pirates-kuzan"),
+};
+
 export const importantTierUpdates: ImportantTierUpdate[] = [
+  december21TierFollowUp,
   december19TierFollowUp,
   december18TierFollowUp,
   december17TierFollowUp,
