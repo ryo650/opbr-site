@@ -65,7 +65,13 @@ import { scoutAnimalKingdomPiratesLeadPerformerKing20261216 } from "./animal-kin
 
 import { scoutHolyKnightStGunko20261231 } from "./holy-knight-st-gunko-20261231";
 
+import { scoutNavyHqSwordKoby20261224 } from "./navy-hq-sword-koby-20261224";
+
+import { scoutUnexpectedCollaborationRobLucci20270104 } from "./unexpected-collaboration-rob-lucci-20270104";
+
 export const scouts = [
+    scoutUnexpectedCollaborationRobLucci20270104,
+    scoutNavyHqSwordKoby20261224,
     scoutHolyKnightStGunko20261231,
     scoutAnimalKingdomPiratesLeadPerformerKing20261216,
     scoutThePirateKingSLeftArmScopperGaban20261228,
