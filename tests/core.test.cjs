@@ -504,8 +504,10 @@ test('every configured category returns a character and excludes pickups from no
 });
 
 test('existing non-100 totals remain relative weights as requested', () => {
+  const baseScout = scouts.find(({ id }) => id === 'holy-knight-st-gunko-20261231');
+  assert.ok(baseScout);
   const scout = {
-    ...scouts[0],
+    ...baseScout,
     rates: {
       pickup: 0.2,
       bf: 1.75,
