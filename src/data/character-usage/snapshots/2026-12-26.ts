@@ -73,7 +73,7 @@ export const characterUsage20261226Source = {
     status: "provisionally-matched",
     approximateOriginalObservation: "2026-12-26T16:11:00+09:00",
     approximateReobservation: "2026-12-26T16:24:00+09:00",
-    evidence: "Owner rechecked rank 43 Party Details at approximately 16:24 JST and confirmed CP9 / Blueno in Sub. The earlier CP0 transcription is likely a misread. A lineup change during the approximately 13-minute interval cannot be ruled out; this is a correction based on reobservation, not contemporaneous verification of the initial slot.",
+    evidence: "A later recheck of rank 43 Party Details around 16:24 JST confirmed CP9 / Blueno in Sub. The earlier CP0 transcription is likely a misread. A lineup change during the approximately 13-minute interval cannot be ruled out; this is a correction based on reobservation, not contemporaneous verification of the initial slot.",
   },
   abbreviationMapping: {
     G: { sourceName: "Holy Knight / St. Gunko", characterId: "holy-knight-st-gunko" },
@@ -215,7 +215,7 @@ export const characterUsage20261226Source = {
   ],
   limitations: [
     "Season 190, observed sequentially on December 26 from approximately 16:04 to 16:20 JST. Leaderboard ranks may have changed during observation; this is not a simultaneous snapshot.",
-    "All 100 rank rows and 200 Main/Sub slots are assigned to existing catalog IDs. Rank 43 Sub, initially recorded as CP0 / Blueno around 16:11 JST, was provisionally corrected to CP9 / Blueno after the owner rechecked Party Details around 16:24 JST. A lineup change during the approximately 13-minute interval cannot be ruled out.",
+    "All 100 rank rows and 200 Main/Sub slots are assigned to existing catalog IDs. Rank 43 Sub, initially recorded as CP0 / Blueno around 16:11 JST, was provisionally corrected to CP9 / Blueno after a later recheck of Party Details around 16:24 JST. A lineup change during the approximately 13-minute interval cannot be ruled out.",
     "The correction is based on a later observation, not verification of the original slot. The entire sequential observation remains provisional; 100% coverage does not mean simultaneous or fully verified data.",
   ],
 } as const;
