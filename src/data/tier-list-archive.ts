@@ -994,3 +994,82 @@ export const tierListDecember19 = [
   },
   { tier: "D", colorClass: "D", hidden: true, characterIds: [] },
 ];
+
+// Snapshot of December 21 placements before the December 26 review.
+export const tierListDecember21 = [
+  { tier: "god", colorClass: "god", hidden: true, characterIds: [] },
+  {
+    tier: "SS",
+    colorClass: "SS",
+    characterIds: [
+      "holy-knight-st-gunko",
+    ],
+  },
+  {
+    tier: "S",
+    colorClass: "S",
+    characterIds: [
+      "awakened-form-rob-lucci",
+      "the-five-elders-st-marcus-mars",
+      "the-five-elders-st-shepherd-ju-peter",
+      "the-wings-zoro-sanji",
+      "flame-emperor-sabo",
+    ],
+  },
+  {
+    tier: "A",
+    colorClass: "A",
+    characterIds: [
+      "the-four-emperors-monkey-d-luffy",
+      "future-where-i-m-the-most-free-jewelry-bonney",
+      "the-five-elders-st-topman-warcury",
+      "unexpected-collaboration-rob-lucci",
+      "animal-kingdom-pirates-lead-performer-king",
+      "winner-island-trafalgar-law",
+    ],
+  },
+  {
+    tier: "B",
+    colorClass: "B",
+    characterIds: [
+      "battle-of-monsters-on-onigashima-kaido",
+      "blackbeard-pirates-kuzan",
+      "the-pirate-king-s-left-arm-scopper-gaban",
+      "the-five-elders-st-ethanbaron-v-nusjuro",
+      "father-and-daughter-kuma-bonny",
+      "ama-no-murakumo-sword-kizaru",
+      "great-pirate-edward-newgate",
+      "film-z-zephyr",
+      "seraphim-s-snake",
+      "film-red-shanks",
+      "great-pirate-gol-d-roger",
+      "the-four-emperors-marshall-d-teach",
+      "don-quixote-pirates-supreme-officer-pica",
+      "heir-to-the-shogun-of-wano-kozuki-oden",
+      "vegapunk-s-spy-stussy",
+      "asl-ace-sabo-luffy",
+      "egghead-tony-tony-chopper",
+    ],
+  },
+  {
+    tier: "C",
+    colorClass: "C",
+    characterIds: [
+      "the-five-elders-st-jaygarcia-saturn",
+      "unexpected-collaboration-kaku",
+      "egghead-sanji",
+      "navy-hq-fleet-admiral-akainu",
+      "happy-halloween-uta",
+      "kaido-s-son-yamato",
+      "germa-66-vinsmoke-niji",
+      "daimyo-of-kuri-kozuki-oden",
+      "the-iron-giant-emet",
+      "the-blue-dorry",
+      "the-red-broggy",
+      "seraphim-s-shark",
+      "punk-02-lilith",
+      "naval-science-team-battle-weapon-pacifista-mk-iii",
+    ],
+  },
+  { tier: "D", colorClass: "D", hidden: true, characterIds: [] },
+];
