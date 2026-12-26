@@ -902,7 +902,8 @@ test('December 16 global league observation is published with provisional status
   assert.ok(source.limitations.some(note => note.includes('rank 7')));
   assert.equal(characterUsageSnapshots.filter(({ date }) => date === snapshot.date).length, 1);
   const processed = processCharacterUsageSnapshots(characterUsageSnapshots);
-  const latest = processed.at(-1);
+  const latest = processed.find(({ date }) => date === snapshot.date);
+  assert.ok(latest);
   assert.equal(latest.date, snapshot.date);
   assert.equal(latest.recordedSlots, 200);
   assert.equal(latest.coverage, 100);
@@ -911,9 +912,118 @@ test('December 16 global league observation is published with provisional status
   assert.equal(latest.ranking[0].characterId, 'holy-knight-st-gunko');
   assert.equal(latest.ranking[0].usageRate, 36);
   const chart = buildChartData(processed, [resolution.characterId, 'holy-knight-st-gunko']);
-  assert.equal(chart.at(-1).date, snapshot.date);
-  assert.deepEqual(chart.at(-1).values[resolution.characterId], { count: 8, usageRate: 8 });
-  assert.deepEqual(chart.at(-1).values['holy-knight-st-gunko'], { count: 36, usageRate: 36 });
+  const row = chart.find(({ date }) => date === snapshot.date);
+  assert.ok(row);
+  assert.deepEqual(row.values[resolution.characterId], { count: 8, usageRate: 8 });
+  assert.deepEqual(row.values['holy-knight-st-gunko'], { count: 36, usageRate: 36 });
+  const page = fs.readFileSync(path.join(__dirname, '../src/app/(mainPages)/character-usage/page.tsx'), 'utf8');
+  assert.match(page, /Provisional data/);
+  assert.match(page, /source\.limitations\.join/);
+  assert.match(page, /Data coverage measures recorded slots, not verification/);
+});
+
+test('December 26 Season 190 league usage reconciles every rank, abbreviation and catalog ID', () => {
+  const entry = provisionalCharacterUsageSnapshots.find(({ snapshot }) => snapshot.date === '2026-12-26');
+  assert.ok(entry);
+  const { snapshot, source } = entry;
+  assert.equal(snapshot.targetPlayers, 100);
+  assert.equal(source.season, 190);
+  assert.equal(source.status, 'provisional');
+  assert.equal(source.region, 'global');
+  assert.equal(source.ranking, 'League Score Ranking');
+  assert.deepEqual(source.rankRange, [1, 100]);
+  assert.deepEqual(source.observationWindow, {
+    approximateStart: '2026-12-26T16:04:00+09:00',
+    approximateEnd: '2026-12-26T16:20:00+09:00',
+  });
+  assert.deepEqual(source.partySlots, ['Main', 'Sub']);
+  assert.equal(source.supportExcluded, true);
+  assert.equal(source.observations.length, 100);
+  assert.deepEqual(source.observations.map(([rank]) => rank), Array.from({ length: 100 }, (_, i) => i + 1));
+  const totals = {}, verified = {};
+  const abbreviationMapping = source.abbreviationMapping;
+  const correction = source.reobservationCorrection;
+  assert.equal(correction.rank, 43);
+  assert.equal(correction.slot, 'Sub');
+  assert.equal(correction.abbreviation, 'Bl');
+  assert.equal(correction.originalSourceName, 'CP0 / Blueno');
+  assert.equal(correction.confirmedSourceName, 'CP9 / Blueno');
+  assert.equal(correction.characterId, 'cp9-blueno');
+  assert.equal(correction.count, 1);
+  assert.equal(correction.status, 'provisionally-matched');
+  assert.equal(correction.approximateOriginalObservation, '2026-12-26T16:11:00+09:00');
+  assert.equal(correction.approximateReobservation, '2026-12-26T16:24:00+09:00');
+  assert.equal((Date.parse(correction.approximateReobservation) - Date.parse(correction.approximateOriginalObservation)) / 60000, 13);
+  assert.match(correction.evidence, /lineup change/);
+  let correctedSlots = 0;
+  for (const row of source.observations) {
+    assert.equal(row.length, 3);
+    const [rank, main, sub] = row;
+    assert.notEqual(main, sub);
+    for (const [code, slot] of [[main, 'Main'], [sub, 'Sub']]) {
+      assert.ok(Object.hasOwn(abbreviationMapping, code));
+      totals[code] = (totals[code] ?? 0) + 1;
+      const { sourceName, characterId } = abbreviationMapping[code];
+      assert.ok(characters[characterId], characterId);
+      assert.equal(characters[characterId].id, characterId);
+      const normalize = (name) => name.toLowerCase().replace(/[^a-z0-9]/g, '');
+      let confirmedName = sourceName;
+      if (code === correction.abbreviation) {
+        assert.equal(rank, correction.rank);
+        assert.equal(slot, correction.slot);
+        assert.equal(sourceName, correction.originalSourceName);
+        assert.equal(characterId, correction.characterId);
+        confirmedName = correction.confirmedSourceName;
+        correctedSlots++;
+      }
+      // Kizaru has the same exact title/name with an additional bracketed alias in the owner record.
+      assert.equal(normalize(confirmedName.replace(' [Borsalino]', '')), normalize(characters[characterId].name));
+      verified[characterId] = (verified[characterId] ?? 0) + 1;
+    }
+  }
+  assert.deepEqual(totals, {"G":61,"J":32,"K":3,"W":13,"ZS":13,"Z":1,"L":14,"WL":6,"U":1,"King":6,"B":8,"R":1,"M":8,"S":1,"E":1,"UC":11,"Bl":1,"Sen":1,"V":1,"EL":1,"Sab":3,"FL":2,"Lin":1,"SL":1,"Jin":1,"Ch":1,"P":1,"BC":1,"O":1,"Gab":1,"D":1,"Y":1,"KB":1});
+  assert.equal(Object.keys(totals).length, 33);
+  assert.equal(Object.values(totals).reduce((sum, count) => sum + count, 0), 200);
+  assert.equal(source.observedRows, 100);
+  assert.equal(source.observedSlots, 200);
+  assert.equal(correctedSlots, correction.count);
+  assert.deepEqual(source.unresolved, []);
+  assert.equal(abbreviationMapping.Bl.characterId, 'cp9-blueno');
+  assert.equal(characters['cp9-blueno'].name, 'CP9 Blueno');
+  assert.equal(snapshot.usage['cp9-blueno'], 1);
+  const assigned = Object.values(abbreviationMapping).map(({ characterId }) => characterId);
+  assert.equal(new Set(assigned).size, 33);
+  assert.deepEqual(verified, snapshot.usage);
+  assert.equal(Object.keys(snapshot.usage).length, 33);
+  assert.ok(Object.values(snapshot.usage).every(count => Number.isInteger(count) && count > 0));
+  assert.equal(Object.values(snapshot.usage).reduce((sum, count) => sum + count, 0), 200);
+  assert.equal(source.matchedSlots, 200);
+  assert.equal(source.matchedSlots + source.unresolved.length, source.observedSlots);
+});
+
+test('December 26 provisional analytics uses existing coverage and rate formulas including the documented Blueno correction', () => {
+  const entry = provisionalCharacterUsageSnapshots.find(({ snapshot }) => snapshot.date === '2026-12-26');
+  const { snapshot, source } = entry;
+  assert.equal(characterUsageSnapshots.filter(({ date }) => date === snapshot.date).length, 1);
+  const processed = processCharacterUsageSnapshots(characterUsageSnapshots);
+  const latest = processed.at(-1);
+  assert.equal(latest.date, snapshot.date);
+  assert.equal(processed.at(-2).date, '2026-12-16');
+  assert.equal(latest.recordedSlots, 200);
+  assert.equal(latest.coverage, 100);
+  assert.equal(latest.effectivePlayerCount, 100);
+  assert.equal(latest.ranking[0].characterId, 'holy-knight-st-gunko');
+  assert.equal(latest.ranking[0].count, 61);
+  assert.equal(latest.ranking[0].usageRate, 61);
+  assert.equal(latest.ranking.find(({ characterId }) => characterId === 'cp9-blueno').usageRate, 1);
+  for (const item of latest.ranking) assert.ok(Math.abs(item.usageRate - item.count) < 1e-9);
+  const chart = buildChartData(processed, ['holy-knight-st-gunko', 'future-where-i-m-the-most-free-jewelry-bonney']);
+  assert.equal(chart.at(-1).date, latest.date);
+  assert.deepEqual(chart.at(-1).values['holy-knight-st-gunko'], { count: 61, usageRate: 61 });
+  assert.deepEqual(chart.at(-1).values['future-where-i-m-the-most-free-jewelry-bonney'], { count: 8, usageRate: 8 });
+  assert.ok(source.limitations.some(note => note.includes('Season 190') && note.includes('16:04') && note.includes('16:20')));
+  assert.ok(source.limitations.some(note => note.includes('Rank 43 Sub') && note.includes('16:11') && note.includes('16:24') && note.includes('lineup change')));
+  assert.ok(source.limitations.some(note => note.includes('later observation') && note.includes('100% coverage') && note.includes('provisional')));
   const page = fs.readFileSync(path.join(__dirname, '../src/app/(mainPages)/character-usage/page.tsx'), 'utf8');
   assert.match(page, /Provisional data/);
   assert.match(page, /source\.limitations\.join/);
