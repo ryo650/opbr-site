@@ -22,6 +22,7 @@ type TierRow = {
 // December 18 swaps Whitebeard and black Lucci, retaining all current assessment marks.
 // December 19 places Nusjuro and Gaban higher in B, adding blue Pica and white Oden before Stussy.
 // December 21 moves Kuzan immediately before Gaban and Nusjuro immediately before Kuma & Bonney in B.
+// December 26 adds Kalgara and attacker Sengoku to B, moves Egghead Sanji to B, and reorders Pacifista Mk. III in C.
 export const tierList: TierRow[] = [
   { tier: "god", colorClass: "god", hidden: true, characterIds: [] },
   {
@@ -65,12 +66,15 @@ export const tierList: TierRow[] = [
       "father-and-daughter-kuma-bonny",
       "ama-no-murakumo-sword-kizaru",
       "great-pirate-edward-newgate",
+      "the-great-warrior-of-shandora-kalgara",
+      "paramount-war-sengoku",
       "film-z-zephyr",
       "seraphim-s-snake",
       "film-red-shanks",
       "great-pirate-gol-d-roger",
       "the-four-emperors-marshall-d-teach",
       "don-quixote-pirates-supreme-officer-pica",
+      "egghead-sanji",
       "heir-to-the-shogun-of-wano-kozuki-oden",
       "vegapunk-s-spy-stussy",
       "asl-ace-sabo-luffy",
@@ -82,8 +86,8 @@ export const tierList: TierRow[] = [
     colorClass: "C",
     characterIds: [
       "the-five-elders-st-jaygarcia-saturn",
+      "naval-science-team-battle-weapon-pacifista-mk-iii",
       "unexpected-collaboration-kaku",
-      "egghead-sanji",
       "navy-hq-fleet-admiral-akainu",
       "happy-halloween-uta",
       "kaido-s-son-yamato",
@@ -94,7 +98,6 @@ export const tierList: TierRow[] = [
       "the-red-broggy",
       "seraphim-s-shark",
       "punk-02-lilith",
-      "naval-science-team-battle-weapon-pacifista-mk-iii",
     ],
   },
   { tier: "D", colorClass: "D", hidden: true, characterIds: [] },

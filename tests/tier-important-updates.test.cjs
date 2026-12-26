@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { getImportantTierUpdateState, getTierChangeLabel } = require('../src/lib/tier-important-updates');
 const { importantTierUpdates } = require('../src/data/tier-important-updates');
 const { tierList, visibleTierList } = require('../src/data/tierList');
-const { tierListOctober10, tierListBeforeOctober22Reorder, tierListOctober22, tierListNovember4, tierListNovember15, tierListNovember19, tierListNovember24, tierListDecember7, tierListDecember9, tierListDecember16Gunko, tierListDecember16FollowUp, tierListDecember17, tierListDecember18, tierListDecember19 } = require('../src/data/tier-list-archive');
+const { tierListOctober10, tierListBeforeOctober22Reorder, tierListOctober22, tierListNovember4, tierListNovember15, tierListNovember19, tierListNovember24, tierListDecember7, tierListDecember9, tierListDecember16Gunko, tierListDecember16FollowUp, tierListDecember17, tierListDecember18, tierListDecember19, tierListDecember21 } = require('../src/data/tier-list-archive');
 const { characters } = require('../src/data/characters');
 const { demoUpdate, demoNow, getDemoScenario } = require('./fixtures/tier-important-updates');
 const day = 24 * 60 * 60 * 1000;
@@ -908,15 +908,15 @@ test('December 21 moves Kuzan and Nusjuro in B Tier, removing only Kuzan’s mar
   for (const id of [kuzan, nusjuro]) b.splice(b.indexOf(id), 1);
   b.splice(b.indexOf(gaban), 0, kuzan);
   b.splice(b.indexOf(kumaBonney), 0, nusjuro);
-  assert.deepEqual(tierList, expected);
-  const ids = tierList.flatMap(({ characterIds }) => characterIds);
+  assert.deepEqual(tierListDecember21, expected);
+  const ids = tierListDecember21.flatMap(({ characterIds }) => characterIds);
   assert.equal(new Set(ids).size, ids.length);
   assert.deepEqual([...ids].sort(), tierListDecember19.flatMap(({ characterIds }) => characterIds).sort());
   assert.ok(ids.every(id => characters[id]));
   const event = importantTierUpdates.find(({ id }) => id === '2026-12-21-kuzan-nusjuro-placement');
   const start = Date.parse(event.publishedAt);
   const before = state(importantTierUpdates, start - 1, tierListDecember19);
-  const after = state(importantTierUpdates, start, tierList);
+  const after = state(importantTierUpdates, start, tierListDecember21);
   const kinds = badges => Object.fromEntries(Object.entries(badges).map(([id, badge]) => [id, badge.kind]));
   assert.equal(after.update, event);
   assert.equal(before.badges[kuzan].kind, 'fall');
@@ -928,5 +928,43 @@ test('December 21 moves Kuzan and Nusjuro in B Tier, removing only Kuzan’s mar
   assert.equal(after.badges[gaban].kind, 'fall');
   assert.equal(after.currentTiers[kuzan], 'B');
   assert.equal(after.currentTiers[nusjuro], 'B');
+  assert.deepEqual(state([event], start + 14 * day, tierListDecember21).badges, {});
+});
+
+
+test('December 26 adds Kalgara and attacker Sengoku to B and moves Sanji and Pacifista as requested without new markers', () => {
+  const expected = structuredClone(tierListDecember21);
+  const b = expected.find(({ tier }) => tier === 'B').characterIds;
+  const c = expected.find(({ tier }) => tier === 'C').characterIds;
+  const kalgara = 'the-great-warrior-of-shandora-kalgara';
+  const sengoku = 'paramount-war-sengoku';
+  const pacifista = 'naval-science-team-battle-weapon-pacifista-mk-iii';
+  const sanji = 'egghead-sanji';
+  const beforeIds = expected.flatMap(({ characterIds }) => characterIds);
+  assert.ok(!beforeIds.includes(kalgara) && !beforeIds.includes(sengoku));
+  b.splice(b.indexOf('great-pirate-edward-newgate') + 1, 0, kalgara, sengoku);
+  for (const id of [sanji, pacifista]) c.splice(c.indexOf(id), 1);
+  b.splice(b.indexOf('don-quixote-pirates-supreme-officer-pica') + 1, 0, sanji);
+  c.splice(c.indexOf('unexpected-collaboration-kaku'), 0, pacifista);
+  assert.deepEqual(tierList, expected);
+  const ids = tierList.flatMap(({ characterIds }) => characterIds);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.deepEqual([...ids].sort(), [...beforeIds, kalgara, sengoku].sort());
+  assert.ok(ids.every(id => characters[id]));
+  assert.equal(characters[sengoku].role, 'attacker');
+  assert.equal(characters[sengoku].element, 'blue');
+  const event = importantTierUpdates.find(({ id }) => id === '2026-12-26-tier-placement');
+  const start = Date.parse(event.publishedAt);
+  const before = state(importantTierUpdates, start - 1, tierListDecember21);
+  const after = state(importantTierUpdates, start, tierList);
+  const kinds = badges => Object.fromEntries(Object.entries(badges).map(([id, badge]) => [id, badge.kind]));
+  assert.equal(after.update, event);
+  assert.deepEqual(kinds(after.badges), kinds(before.badges));
+  for (const id of [kalgara, sengoku, sanji]) {
+    assert.equal(after.currentTiers[id], 'B');
+    assert.equal(after.badges[id], undefined);
+  }
+  assert.equal(after.currentTiers[pacifista], 'C');
+  assert.equal(after.badges[pacifista], undefined);
   assert.deepEqual(state([event], start + 14 * day, tierList).badges, {});
 });
