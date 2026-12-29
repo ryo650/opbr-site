@@ -609,7 +609,27 @@ const december21TierFollowUp: ImportantTierUpdate = {
   changes: december19TierFollowUp.changes.filter(({ characterId }) => characterId !== "blackbeard-pirates-kuzan"),
 };
 
+const december26TierFollowUp: ImportantTierUpdate = {
+  id: "2026-12-26-tier-placement",
+  status: "published",
+  publishedAt: "2026-12-26T16:21:06+09:00",
+  title: "December 26 Tier Review: B and C Tier placements",
+  summary: "Kalgara and Paramount War Sengoku enter B Tier between Whitebeard and Zephyr in that order. Egghead Sanji moves into B Tier immediately after Pica, and Pacifista Mk. III moves immediately before Unexpected Collaboration Kaku in C Tier. Existing assessment markers carry forward; no new markers are added. These are relative evaluations, not official balance adjustments.",
+  changes: december21TierFollowUp.changes,
+};
+
+const december29TierFollowUp: ImportantTierUpdate = {
+  id: "2026-12-29-tier-placement",
+  status: "published",
+  publishedAt: "2026-12-29T09:43:37+09:00",
+  title: "December 29 Tier Review: A and B Tier placements",
+  summary: "White Nika moves immediately after Warcury in A Tier. Green Oden moves from C Tier into Kuzan's former B Tier position, immediately before Gaban. Blackbeard moves immediately after Gaban. Kuzan moves immediately after Whitebeard, followed by Kaido's Son Yamato, who moves up from C Tier. Black Roger moves immediately after Pica. Existing assessment markers carry forward; no new markers are added. These are relative evaluations, not official balance adjustments.",
+  changes: december26TierFollowUp.changes,
+};
+
 export const importantTierUpdates: ImportantTierUpdate[] = [
+  december29TierFollowUp,
+  december26TierFollowUp,
   december21TierFollowUp,
   december19TierFollowUp,
   december18TierFollowUp,
