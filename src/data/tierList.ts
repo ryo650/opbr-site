@@ -23,7 +23,7 @@ type TierRow = {
 // December 19 places Nusjuro and Gaban higher in B, adding blue Pica and white Oden before Stussy.
 // December 21 moves Kuzan immediately before Gaban and Nusjuro immediately before Kuma & Bonney in B.
 // December 26 adds Kalgara and attacker Sengoku to B, moves Egghead Sanji to B, and reorders Pacifista Mk. III in C.
-// December 29 moves green Oden to Kuzan's previous B Tier position, then reorders Kuzan, Yamato, Teach and black Roger.
+// December 29 moves green Oden to Kuzan's previous B Tier position, reorders Kuzan, Yamato, Teach and black Roger, and places white Nika immediately after Warcury in A.
 export const tierList: TierRow[] = [
   { tier: "god", colorClass: "god", hidden: true, characterIds: [] },
   {
@@ -48,9 +48,9 @@ export const tierList: TierRow[] = [
     tier: "A",
     colorClass: "A",
     characterIds: [
-      "the-four-emperors-monkey-d-luffy",
       "future-where-i-m-the-most-free-jewelry-bonney",
       "the-five-elders-st-topman-warcury",
+      "the-four-emperors-monkey-d-luffy",
       "unexpected-collaboration-rob-lucci",
       "animal-kingdom-pirates-lead-performer-king",
       "winner-island-trafalgar-law",

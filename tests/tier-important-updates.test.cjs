@@ -969,10 +969,13 @@ test('December 26 adds Kalgara and attacker Sengoku to B and moves Sanji and Pac
   assert.deepEqual(state([event], start + 14 * day, tierListDecember26).badges, {});
 });
 
-test('December 29 moves green Oden and Yamato from C to B, and reorders Kuzan, Blackbeard and black Roger', () => {
+test('December 29 moves green Oden and Yamato from C to B, and reorders Kuzan, Blackbeard, black Roger and white Nika', () => {
   const expected = structuredClone(tierListDecember26);
+  const a = expected.find(({ tier }) => tier === 'A').characterIds;
   const b = expected.find(({ tier }) => tier === 'B').characterIds;
   const c = expected.find(({ tier }) => tier === 'C').characterIds;
+  const nika = 'the-four-emperors-monkey-d-luffy';
+  const warcury = 'the-five-elders-st-topman-warcury';
   const oden = 'daimyo-of-kuri-kozuki-oden';
   const kuzan = 'blackbeard-pirates-kuzan';
   const teach = 'the-four-emperors-marshall-d-teach';
@@ -982,6 +985,10 @@ test('December 29 moves green Oden and Yamato from C to B, and reorders Kuzan, B
   const whitebeard = 'great-pirate-edward-newgate';
   const pica = 'don-quixote-pirates-supreme-officer-pica';
   assert.ok(c.includes(oden) && c.includes(yamato));
+  assert.equal(characters[nika].element, 'white');
+  assert.ok(a.includes(nika) && a.includes(warcury));
+  a.splice(a.indexOf(nika), 1);
+  a.splice(a.indexOf(warcury) + 1, 0, nika);
   assert.equal(characters[oden].element, 'green');
   assert.equal(characters[yamato].element, 'red');
   assert.equal(characters[roger].element, 'black');
@@ -1009,6 +1016,9 @@ test('December 29 moves green Oden and Yamato from C to B, and reorders Kuzan, B
   assert.deepEqual(event.changes, previous.changes);
   assert.deepEqual(kinds(after.badges), kinds(before.badges));
   assert.equal(after.badges[teach].kind, 'fall');
+  assert.equal(after.currentTiers[nika], 'A');
+  assert.equal(after.badges[nika].kind, 'rise');
+  assert.equal(a[a.indexOf(warcury) + 1], nika);
   for (const id of [oden, kuzan, teach, roger, yamato]) assert.equal(after.currentTiers[id], 'B');
   for (const id of [oden, kuzan, roger, yamato]) assert.equal(after.badges[id], undefined);
   assert.deepEqual(state([event], start + 14 * day, tierList).badges, {});

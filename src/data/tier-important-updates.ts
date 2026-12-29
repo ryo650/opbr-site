@@ -622,8 +622,8 @@ const december29TierFollowUp: ImportantTierUpdate = {
   id: "2026-12-29-tier-placement",
   status: "published",
   publishedAt: "2026-12-29T09:43:37+09:00",
-  title: "December 29 Tier Review: B Tier placements",
-  summary: "Green Oden moves from C Tier into Kuzan's former B Tier position, immediately before Gaban. Blackbeard moves immediately after Gaban. Kuzan moves immediately after Whitebeard, followed by Kaido's Son Yamato, who moves up from C Tier. Black Roger moves immediately after Pica. Existing assessment markers carry forward; no new markers are added. These are relative evaluations, not official balance adjustments.",
+  title: "December 29 Tier Review: A and B Tier placements",
+  summary: "White Nika moves immediately after Warcury in A Tier. Green Oden moves from C Tier into Kuzan's former B Tier position, immediately before Gaban. Blackbeard moves immediately after Gaban. Kuzan moves immediately after Whitebeard, followed by Kaido's Son Yamato, who moves up from C Tier. Black Roger moves immediately after Pica. Existing assessment markers carry forward; no new markers are added. These are relative evaluations, not official balance adjustments.",
   changes: december26TierFollowUp.changes,
 };
 
