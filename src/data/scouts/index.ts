@@ -69,7 +69,10 @@ import { scoutNavyHqSwordKoby20261224 } from "./navy-hq-sword-koby-20261224";
 
 import { scoutUnexpectedCollaborationRobLucci20270104 } from "./unexpected-collaboration-rob-lucci-20270104";
 
+import { scoutAwakenedFormRobLucci20270122 } from "./awakened-form-rob-lucci-20270122";
+
 export const scouts = [
+    scoutAwakenedFormRobLucci20270122,
     scoutUnexpectedCollaborationRobLucci20270104,
     scoutNavyHqSwordKoby20261224,
     scoutHolyKnightStGunko20261231,
