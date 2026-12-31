@@ -101,8 +101,10 @@ function rollPickup(
 export function createScoutRoller(scout: ScoutBanner, characters: CharacterRecord): () => Character | null {
   const pickupIds = new Set(scout.pickups.map((pickup) => pickup.characterId));
   const pools = new Map<ScoutCategory, Character[]>();
+  const opensAt = Date.parse(scout.startAt);
   for (const character of Object.values(characters)) {
     if (pickupIds.has(character.id) || character.grade === "unknown") continue;
+    if (character.firstScoutAt && opensAt < Date.parse(character.firstScoutAt)) continue;
     const pool = pools.get(character.grade) ?? [];
     pool.push(character);
     pools.set(character.grade, pool);

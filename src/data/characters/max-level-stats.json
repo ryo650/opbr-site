@@ -1,1 +1,124 @@
-[]
+[
+  {
+    "characterId": "elbaph-monkey-d-luffy",
+    "maxStats": {
+      "hp": 9185,
+      "atk": 2204,
+      "def": 2348,
+      "crit": 11,
+      "totalPower": 11445
+    },
+    "conditions": {
+      "screen": "stats-of-max-level",
+      "level": 100,
+      "levelMaximum": 100,
+      "characterBoost": 52,
+      "characterBoostMaximum": 52,
+      "medalsEquipped": false,
+      "supportEffects": "not-verified"
+    },
+    "reviews": [
+      {
+        "sourceImage": "IMG_6376.PNG",
+        "sourceSha256": "ecdfbd72a36287f5f45ad42a1e5a82ab0742bb84896c15ccebc4e49b22bcc8d9",
+        "templateId": "max-level-preview-v1",
+        "engine": "manual-transcription",
+        "approvedAt": "2026-12-31T08:52:33.759Z",
+        "previous": null,
+        "corrected": {
+          "hp": 9185,
+          "atk": 2204,
+          "def": 2348,
+          "crit": 11,
+          "totalPower": 11445
+        },
+        "originalIdentity": "Elbaph Monkey D. Luffy",
+        "originalMatch": {
+          "status": "matched",
+          "characterId": "elbaph-monkey-d-luffy",
+          "characterRole": "defender",
+          "method": "canonical-name",
+          "identityText": "Elbaph Monkey D. Luffy",
+          "candidates": []
+        },
+        "originalStats": {
+          "hp": 9185,
+          "atk": 2204,
+          "def": 2348,
+          "crit": 11,
+          "totalPower": 11445
+        },
+        "originalConditions": {
+          "screen": "stats-of-max-level",
+          "level": 100,
+          "levelMaximum": 100,
+          "characterBoost": 52,
+          "characterBoostMaximum": 52,
+          "medalsEquipped": null,
+          "supportEffects": "not-verified"
+        },
+        "confirmedConditions": {
+          "screen": "stats-of-max-level",
+          "level": 100,
+          "levelMaximum": 100,
+          "characterBoost": 52,
+          "characterBoostMaximum": 52,
+          "medalsEquipped": false,
+          "supportEffects": "not-verified"
+        },
+        "ocr": {
+          "identityTitle": {
+            "lines": [
+              "Elbaph"
+            ]
+          },
+          "identityName": {
+            "lines": [
+              "Monkey D. Luffy"
+            ]
+          },
+          "level": {
+            "lines": [
+              "Lv.100/100"
+            ]
+          },
+          "boost": {
+            "lines": [
+              "52/52"
+            ]
+          },
+          "preview": {
+            "lines": [
+              "*Stats of max level."
+            ]
+          },
+          "hp": {
+            "lines": [
+              "9185"
+            ]
+          },
+          "atk": {
+            "lines": [
+              "2204"
+            ]
+          },
+          "def": {
+            "lines": [
+              "2348"
+            ]
+          },
+          "crit": {
+            "lines": [
+              "+11.00%"
+            ]
+          },
+          "totalPower": {
+            "lines": [
+              "11445"
+            ]
+          }
+        }
+      }
+    ]
+  }
+]
