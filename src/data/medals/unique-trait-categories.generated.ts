@@ -2534,6 +2534,16 @@ export const uniqueTraitCategoryIdsByMedalId: Readonly<Record<string, readonly U
   ],
   "st-gunko": [
     "cooldown"
+  ],
+  "elbaph-luffy": [
+    "damage-increase"
+  ],
+  "sanji-warriors-clothes": [
+    "damage-reduction"
+  ],
+  "nami-warriors-clothes": [
+    "cooldown",
+    "skill-2"
   ]
 };
 
