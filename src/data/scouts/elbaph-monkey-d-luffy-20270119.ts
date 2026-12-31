@@ -29,7 +29,6 @@ export const scoutElbaphMonkeyDLuffy20270119: ScoutBanner = {
     },
     pickups,
     featuredCharacterId: "elbaph-monkey-d-luffy",
-    provisionalNotice: "Normal rates only. Step discounts and guaranteed pulls are excluded. Non-featured characters use the simulator’s shared pool and estimated category rates.",
     rates: {
         pickup: totalPickupRate,
         bf: 2,

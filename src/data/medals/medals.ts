@@ -20226,5 +20226,98 @@ export const medals = [
     "statusReductions": [
       "tremor"
     ]
+  },
+  {
+    "id": "elbaph-luffy",
+    "name": "Elbaph Luffy Medal",
+    "category": "character",
+    "uniqueTrait": "When in the area around your captured Treasure: Increase damage dealt by 5%.",
+    "tags": [
+      {
+        "id": "elbaph",
+        "name": "Elbaph"
+      },
+      {
+        "id": "straw-hat-pirates",
+        "name": "Straw Hat Pirates"
+      },
+      {
+        "id": "zoan",
+        "name": "Zoan"
+      },
+      {
+        "id": "captain",
+        "name": "Captain"
+      },
+      {
+        "id": "the-four-emperors",
+        "name": "The Four Emperors"
+      },
+      {
+        "id": "blood-brothers",
+        "name": "Blood Brothers"
+      }
+    ],
+    "nativeTraits": [
+      "atk",
+      "crit"
+    ],
+    "statusReductions": [
+      "capture-block"
+    ]
+  },
+  {
+    "id": "sanji-warriors-clothes",
+    "name": "Sanji (Warrior's Clothes) Medal",
+    "category": "event",
+    "uniqueTrait": "When attacked by a character type \"Celestial Dragons / Former Celestial Dragons\" enemy: Reduce damage received by 5%.",
+    "tags": [
+      {
+        "id": "elbaph",
+        "name": "Elbaph"
+      },
+      {
+        "id": "straw-hat-pirates",
+        "name": "Straw Hat Pirates"
+      },
+      {
+        "id": "cook",
+        "name": "Cook"
+      },
+      {
+        "id": "royalty-former-royalty",
+        "name": "Royalty / Former Royalty"
+      }
+    ],
+    "nativeTraits": [
+      "hp",
+      "atk",
+      "def"
+    ]
+  },
+  {
+    "id": "nami-warriors-clothes",
+    "name": "Nami (Warrior's Clothes) Medal",
+    "category": "event",
+    "uniqueTrait": "When an enemy begins capturing one of your team's Treasure Areas: Reduce the cooldown time of Skill 2 by 2%.",
+    "tags": [
+      {
+        "id": "elbaph",
+        "name": "Elbaph"
+      },
+      {
+        "id": "straw-hat-pirates",
+        "name": "Straw Hat Pirates"
+      },
+      {
+        "id": "navigator",
+        "name": "Navigator"
+      }
+    ],
+    "nativeTraits": [
+      "hp",
+      "atk",
+      "def"
+    ]
   }
 ] as const satisfies readonly Medal[];

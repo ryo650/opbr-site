@@ -5111,6 +5111,30 @@ export const uniqueTraitEffectsByMedalId: Readonly<Record<string, readonly Uniqu
       "unit": "percent",
       "originalText": "When your HP is 50% or less: Boost the cooldown reduction speed of dodge by 13%."
     }
+  ],
+  "elbaph-luffy": [
+    {
+      "effectId": "damage-dealt-increase",
+      "value": 5,
+      "unit": "percent",
+      "originalText": "When in the area around your captured Treasure: Increase damage dealt by 5%."
+    }
+  ],
+  "sanji-warriors-clothes": [
+    {
+      "effectId": "damage-received-reduction",
+      "value": 5,
+      "unit": "percent",
+      "originalText": "When attacked by a character type \"Celestial Dragons / Former Celestial Dragons\" enemy: Reduce damage received by 5%."
+    }
+  ],
+  "nami-warriors-clothes": [
+    {
+      "effectId": "skill2-cooldown-reduction-speed",
+      "value": 2,
+      "unit": "percent",
+      "originalText": "When an enemy begins capturing one of your team's Treasure Areas: Reduce the cooldown time of Skill 2 by 2%."
+    }
   ]
 };
 
