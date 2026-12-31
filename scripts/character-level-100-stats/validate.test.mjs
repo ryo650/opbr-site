@@ -25,10 +25,21 @@ const partialEntry = { characterId: "fixture-character", baseHp: 7_420, baseAtk:
 test("production Base Stats catalog passes validation after the reviewed Max-to-Base conversion", () => {
   const result = validateCharacterLevel100BaseStats(characterLevel100BaseStatsCatalog, characters);
   assert.deepEqual(result.errors, []);
-  assert.equal(result.entryCount, 43);
-  assert.equal(result.verifiedCount, 43);
+  assert.equal(result.entryCount, 44);
+  assert.equal(result.verifiedCount, 44);
   assert.equal(result.pendingCount, 0);
   assert.equal(result.partialCount, 0);
+});
+
+test("Elbaph Luffy reproduces the Lv.100 preview with Defender Boost Max", () => {
+  const id = "elbaph-monkey-d-luffy";
+  const stats = characterLevel100BaseStatsCatalog.find(({ characterId }) => characterId === id);
+  const boost = characterBoostProfiles.defender["boost-max"];
+  assert.equal(characters[id].role, "defender");
+  assert.deepEqual(
+    [stats.baseHp + boost.hp, stats.baseAtk + boost.atk, stats.baseDef + boost.def],
+    [9_185, 2_204, 2_348],
+  );
 });
 
 test("the pre-existing Red Roc Luffy Base Stats are not converted a second time", () => {

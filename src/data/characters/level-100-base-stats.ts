@@ -92,6 +92,7 @@ export const characterLevel100BaseStatsCatalog: readonly CharacterLevel100BaseSt
   { characterId: "kaido-s-son-yamato", baseHp: 6_736, baseAtk: 1_611, baseDef: 1_684 },
   { characterId: "the-five-elders-st-ethanbaron-v-nusjuro", baseHp: 7_340, baseAtk: 1_233, baseDef: 1_929 },
   { characterId: "the-five-elders-st-marcus-mars", baseHp: 7_515, baseAtk: 1_341, baseDef: 1_778 },
+  { characterId: "elbaph-monkey-d-luffy", baseHp: 6605, baseAtk: 1564, baseDef: 1708 },
 ];
 
 export const characterLevel100BaseStatsByCharacterId: ReadonlyMap<string, CharacterLevel100BaseStats> = new Map(

@@ -2,6 +2,15 @@ import type { Character } from "./type.ts";
 
 
 export const whiteCharacters: Record<string, Character> = {
+    "elbaph-monkey-d-luffy": {
+        id: "elbaph-monkey-d-luffy",
+        name: "Elbaph Monkey D. Luffy",
+        firstScoutAt: "2026-12-31T14:00:00+09:00",
+        image: "/characters/white/elbaph-monkey-d-luffy.webp",
+        grade: "bf",
+        element: "white",
+        role: "defender"
+    },
     "thriller-bark-pirates-kumacy-white": {
         id: "thriller-bark-pirates-kumacy-white",
         name: "Thriller Bark Pirates Kumacy",

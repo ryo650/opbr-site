@@ -503,6 +503,25 @@ test('every configured category returns a character and excludes pickups from no
   }
 });
 
+test('Elbaph Luffy is a 1% pickup and cannot appear on earlier banners', () => {
+  const id = 'elbaph-monkey-d-luffy';
+  const scout = scouts.find(item => item.id === id + '-20270119');
+  assert.equal(scout.startAt, characters[id].firstScoutAt);
+  assert.equal(scout.endAt, '2027-01-19T13:59:59+09:00');
+  assert.deepEqual(scout.pickups, [{ characterId: id, rate: 1 }]);
+  assert.deepEqual(scout.rates, { pickup: 1, bf: 2, 'star-4': 4, 'star-3': 35, 'star-2': 58 });
+  const roll = createScoutRoller(scout, characters);
+  assert.equal(withRandom([0.00999, 0], roll).id, id);
+  assert.notEqual(withRandom([0.01, 0], roll).id, id);
+
+  const emet = characters['the-iron-giant-emet'];
+  const pool = { [id]: characters[id], [emet.id]: emet };
+  const standard = { ...scout, pickups: [], rates: { bf: 100 } };
+  const earlier = { ...standard, startAt: '2026-12-29T14:00:00+09:00' };
+  assert.equal(withRandom([0], createScoutRoller(earlier, pool)).id, emet.id);
+  assert.equal(withRandom([0], createScoutRoller(standard, pool)).id, id);
+});
+
 test('existing non-100 totals remain relative weights as requested', () => {
   const baseScout = scouts.find(({ id }) => id === 'holy-knight-st-gunko-20261231');
   assert.ok(baseScout);

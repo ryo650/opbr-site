@@ -71,7 +71,10 @@ import { scoutUnexpectedCollaborationRobLucci20270104 } from "./unexpected-colla
 
 import { scoutAwakenedFormRobLucci20270122 } from "./awakened-form-rob-lucci-20270122";
 
+import { scoutElbaphMonkeyDLuffy20270119 } from "./elbaph-monkey-d-luffy-20270119";
+
 export const scouts = [
+    scoutElbaphMonkeyDLuffy20270119,
     scoutAwakenedFormRobLucci20270122,
     scoutUnexpectedCollaborationRobLucci20270104,
     scoutNavyHqSwordKoby20261224,
