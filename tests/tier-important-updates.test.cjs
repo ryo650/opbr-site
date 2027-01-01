@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { getImportantTierUpdateState, getTierChangeLabel } = require('../src/lib/tier-important-updates');
 const { importantTierUpdates } = require('../src/data/tier-important-updates');
 const { tierList, visibleTierList } = require('../src/data/tierList');
-const { tierListOctober10, tierListBeforeOctober22Reorder, tierListOctober22, tierListNovember4, tierListNovember15, tierListNovember19, tierListNovember24, tierListDecember7, tierListDecember9, tierListDecember16Gunko, tierListDecember16FollowUp, tierListDecember17, tierListDecember18, tierListDecember19, tierListDecember21, tierListDecember26 } = require('../src/data/tier-list-archive');
+const { tierListOctober10, tierListBeforeOctober22Reorder, tierListOctober22, tierListNovember4, tierListNovember15, tierListNovember19, tierListNovember24, tierListDecember7, tierListDecember9, tierListDecember16Gunko, tierListDecember16FollowUp, tierListDecember17, tierListDecember18, tierListDecember19, tierListDecember21, tierListDecember26, tierListDecember29 } = require('../src/data/tier-list-archive');
 const { characters } = require('../src/data/characters');
 const { demoUpdate, demoNow, getDemoScenario } = require('./fixtures/tier-important-updates');
 const day = 24 * 60 * 60 * 1000;
@@ -1000,8 +1000,8 @@ test('December 29 moves green Oden and Yamato from C to B, and reorders Kuzan, B
   b.splice(b.indexOf(gaban) + 1, 0, teach);
   b.splice(b.indexOf(whitebeard) + 1, 0, kuzan, yamato);
   b.splice(b.indexOf(pica) + 1, 0, roger);
-  assert.deepEqual(tierList, expected);
-  const ids = tierList.flatMap(({ characterIds }) => characterIds);
+  assert.deepEqual(tierListDecember29, expected);
+  const ids = tierListDecember29.flatMap(({ characterIds }) => characterIds);
   assert.equal(new Set(ids).size, ids.length);
   assert.deepEqual([...ids].sort(), tierListDecember26.flatMap(({ characterIds }) => characterIds).sort());
   assert.ok(ids.every(id => characters[id]));
@@ -1009,7 +1009,7 @@ test('December 29 moves green Oden and Yamato from C to B, and reorders Kuzan, B
   const previous = importantTierUpdates.find(({ id }) => id === '2026-12-26-tier-placement');
   const start = Date.parse(event.publishedAt);
   const before = state(importantTierUpdates, start - 1, tierListDecember26);
-  const after = state(importantTierUpdates, start, tierList);
+  const after = state(importantTierUpdates, start, tierListDecember29);
   const kinds = badges => Object.fromEntries(Object.entries(badges).map(([id, badge]) => [id, badge.kind]));
   assert.equal(before.update, previous);
   assert.equal(after.update, event);
@@ -1021,5 +1021,113 @@ test('December 29 moves green Oden and Yamato from C to B, and reorders Kuzan, B
   assert.equal(a[a.indexOf(warcury) + 1], nika);
   for (const id of [oden, kuzan, teach, roger, yamato]) assert.equal(after.currentTiers[id], 'B');
   for (const id of [oden, kuzan, roger, yamato]) assert.equal(after.badges[id], undefined);
+  assert.deepEqual(state([event], start + 14 * day, tierListDecember29).badges, {});
+});
+
+
+test('January 1 Elbaph Luffy meta review matches the screenshot and replaces previous assessment markers', () => {
+  const expectedRows = [
+    [
+      "SS",
+      [
+        "holy-knight-st-gunko"
+      ]
+    ],
+    [
+      "S",
+      [
+        "the-five-elders-st-marcus-mars",
+        "awakened-form-rob-lucci",
+        "the-five-elders-st-shepherd-ju-peter"
+      ]
+    ],
+    [
+      "A",
+      [
+        "elbaph-monkey-d-luffy",
+        "film-red-shanks",
+        "future-where-i-m-the-most-free-jewelry-bonney",
+        "animal-kingdom-pirates-lead-performer-king",
+        "the-wings-zoro-sanji",
+        "the-four-emperors-monkey-d-luffy",
+        "great-pirate-gol-d-roger",
+        "flame-emperor-sabo",
+        "the-five-elders-st-topman-warcury",
+        "unexpected-collaboration-rob-lucci",
+        "winner-island-trafalgar-law"
+      ]
+    ],
+    [
+      "B",
+      [
+        "battle-of-monsters-on-onigashima-kaido",
+        "the-pirate-king-s-left-arm-scopper-gaban",
+        "don-quixote-pirates-supreme-officer-pica",
+        "the-four-emperors-marshall-d-teach",
+        "the-blue-dorry",
+        "father-and-daughter-kuma-bonny",
+        "great-pirate-edward-newgate",
+        "happy-halloween-uta",
+        "paramount-war-sengoku",
+        "ama-no-murakumo-sword-kizaru",
+        "the-five-elders-st-ethanbaron-v-nusjuro",
+        "blackbeard-pirates-kuzan",
+        "egghead-tony-tony-chopper",
+        "the-great-warrior-of-shandora-kalgara"
+      ]
+    ],
+    [
+      "C",
+      [
+        "kaido-s-son-yamato",
+        "the-five-elders-st-jaygarcia-saturn",
+        "seraphim-s-snake",
+        "film-z-zephyr",
+        "vegapunk-s-spy-stussy",
+        "daimyo-of-kuri-kozuki-oden",
+        "the-red-broggy",
+        "navy-hq-sword-koby",
+        "asl-ace-sabo-luffy",
+        "heir-to-the-shogun-of-wano-kozuki-oden",
+        "egghead-sanji"
+      ]
+    ]
+  ];
+  assert.deepEqual(visibleTierList.map(({ tier, characterIds }) => [tier, characterIds]), expectedRows);
+  const ids = tierList.flatMap(({ characterIds }) => characterIds);
+  const previousIds = tierListDecember29.flatMap(({ characterIds }) => characterIds);
+  assert.equal(ids.length, 40);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.ok(ids.every(id => characters[id]));
+  assert.deepEqual(ids.filter(id => !previousIds.includes(id)).sort(), ["elbaph-monkey-d-luffy","navy-hq-sword-koby"]);
+  assert.deepEqual(previousIds.filter(id => !ids.includes(id)).sort(), ["germa-66-vinsmoke-niji","naval-science-team-battle-weapon-pacifista-mk-iii","navy-hq-fleet-admiral-akainu","punk-02-lilith","seraphim-s-shark","the-iron-giant-emet","unexpected-collaboration-kaku"]);
+  assert.equal(characters['film-red-shanks'].element, 'green');
+  assert.equal(characters['great-pirate-gol-d-roger'].element, 'black');
+  assert.equal(characters['happy-halloween-uta'].element, 'black');
+  assert.equal(characters['navy-hq-sword-koby'].element, 'red');
+  const event = importantTierUpdates.find(({ id }) => id === '2027-01-01-elbaph-luffy-meta-review');
+  const start = Date.parse(event.publishedAt);
+  assert.equal(state(importantTierUpdates, start - 1, tierListDecember29).update.id, '2026-12-29-tier-placement');
+  const after = state(importantTierUpdates, start, tierList);
+  assert.equal(after.update, event);
+  assert.deepEqual(Object.fromEntries(Object.entries(after.badges).map(([id, badge]) => [id, badge.kind])), {
+    'elbaph-monkey-d-luffy': 'new',
+    'film-red-shanks': 'rise',
+    'animal-kingdom-pirates-lead-performer-king': 'rise',
+    'great-pirate-gol-d-roger': 'rise',
+    'the-four-emperors-marshall-d-teach': 'rise',
+    'the-blue-dorry': 'rise',
+    'happy-halloween-uta': 'rise',
+    'the-wings-zoro-sanji': 'fall',
+    'flame-emperor-sabo': 'fall',
+    'ama-no-murakumo-sword-kizaru': 'fall',
+    'the-five-elders-st-ethanbaron-v-nusjuro': 'fall',
+    'blackbeard-pirates-kuzan': 'fall',
+  });
+  const previous = state(importantTierUpdates, start - 1, tierListDecember29);
+  for (const change of event.changes) {
+    assert.equal(change.fromTier, previous.currentTiers[change.characterId] ?? null);
+    assert.equal(change.toTier, after.currentTiers[change.characterId]);
+  }
   assert.deepEqual(state([event], start + 14 * day, tierList).badges, {});
 });
