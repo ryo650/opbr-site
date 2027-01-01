@@ -627,7 +627,31 @@ const december29TierFollowUp: ImportantTierUpdate = {
   changes: december26TierFollowUp.changes,
 };
 
+const january1ElbaphReview: ImportantTierUpdate = {
+  id: "2027-01-01-elbaph-luffy-meta-review",
+  status: "published",
+  publishedAt: "2027-01-01T11:09:44+09:00",
+  title: "Elbaph Luffy Meta: 7 Up, 5 Down and 1 new character",
+  summary: "Elbaph Luffy debuts at the top of A Tier. The rankings reflect the new meta following his arrival, with seven Up and five Down assessments. Egghead Jinbe enters B Tier immediately after Blackbeard. These are relative evaluations, not official balance adjustments.",
+  changes: [
+    { characterId: "elbaph-monkey-d-luffy", kind: "new", fromTier: null, toTier: "A" },
+    { characterId: "film-red-shanks", kind: "rise", fromTier: "B", toTier: "A" },
+    { characterId: "animal-kingdom-pirates-lead-performer-king", kind: "rise", fromTier: "A", toTier: "A" },
+    { characterId: "great-pirate-gol-d-roger", kind: "rise", fromTier: "B", toTier: "A" },
+    { characterId: "the-four-emperors-marshall-d-teach", kind: "rise", fromTier: "B", toTier: "B" },
+    { characterId: "egghead-jinbe", kind: "rise", fromTier: null, toTier: "B" },
+    { characterId: "the-blue-dorry", kind: "rise", fromTier: "C", toTier: "B" },
+    { characterId: "happy-halloween-uta", kind: "rise", fromTier: "C", toTier: "B" },
+    { characterId: "the-wings-zoro-sanji", kind: "fall", fromTier: "S", toTier: "A" },
+    { characterId: "flame-emperor-sabo", kind: "fall", fromTier: "S", toTier: "A" },
+    { characterId: "ama-no-murakumo-sword-kizaru", kind: "fall", fromTier: "B", toTier: "B" },
+    { characterId: "the-five-elders-st-ethanbaron-v-nusjuro", kind: "fall", fromTier: "B", toTier: "B" },
+    { characterId: "blackbeard-pirates-kuzan", kind: "fall", fromTier: "B", toTier: "B" },
+  ],
+};
+
 export const importantTierUpdates: ImportantTierUpdate[] = [
+  january1ElbaphReview,
   december29TierFollowUp,
   december26TierFollowUp,
   december21TierFollowUp,
