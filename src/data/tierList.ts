@@ -24,7 +24,7 @@ type TierRow = {
 // December 21 moves Kuzan immediately before Gaban and Nusjuro immediately before Kuma & Bonney in B.
 // December 26 adds Kalgara and attacker Sengoku to B, moves Egghead Sanji to B, and reorders Pacifista Mk. III in C.
 // December 29 moves green Oden to Kuzan's previous B Tier position, reorders Kuzan, Yamato, Teach and black Roger, and places white Nika immediately after Warcury in A.
-// January 1, 2027: Elbaph Luffy meta review, matching the user screenshot (left to right).
+// January 1, 2027: Elbaph Luffy meta review, matching the user screenshot (left to right), with Egghead Jinbe added after Blackbeard.
 export const tierList: TierRow[] = [
   { tier: "god", colorClass: "god", hidden: true, characterIds: [] },
   {
@@ -68,6 +68,7 @@ export const tierList: TierRow[] = [
       "the-pirate-king-s-left-arm-scopper-gaban",
       "don-quixote-pirates-supreme-officer-pica",
       "the-four-emperors-marshall-d-teach",
+      "egghead-jinbe",
       "the-blue-dorry",
       "father-and-daughter-kuma-bonny",
       "great-pirate-edward-newgate",
