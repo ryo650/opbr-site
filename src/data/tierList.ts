@@ -25,6 +25,7 @@ type TierRow = {
 // December 26 adds Kalgara and attacker Sengoku to B, moves Egghead Sanji to B, and reorders Pacifista Mk. III in C.
 // December 29 moves green Oden to Kuzan's previous B Tier position, reorders Kuzan, Yamato, Teach and black Roger, and places white Nika immediately after Warcury in A.
 // January 1, 2027: Elbaph Luffy meta review, matching the user screenshot (left to right), with Egghead Jinbe added after Blackbeard, followed by Pica and Gaban before Dorry.
+// January 1 follow-up: Zoro & Sanji take Shanks' former position in A; Shanks moves immediately after black Lucci. Assessment marks remain unchanged.
 export const tierList: TierRow[] = [
   { tier: "god", colorClass: "god", hidden: true, characterIds: [] },
   {
@@ -48,15 +49,15 @@ export const tierList: TierRow[] = [
     colorClass: "A",
     characterIds: [
       "elbaph-monkey-d-luffy",
-      "film-red-shanks",
+      "the-wings-zoro-sanji",
       "future-where-i-m-the-most-free-jewelry-bonney",
       "animal-kingdom-pirates-lead-performer-king",
-      "the-wings-zoro-sanji",
       "the-four-emperors-monkey-d-luffy",
       "great-pirate-gol-d-roger",
       "flame-emperor-sabo",
       "the-five-elders-st-topman-warcury",
       "unexpected-collaboration-rob-lucci",
+      "film-red-shanks",
       "winner-island-trafalgar-law",
     ],
   },
