@@ -1025,7 +1025,7 @@ test('December 29 moves green Oden and Yamato from C to B, and reorders Kuzan, B
 });
 
 
-test('January 1 Elbaph Luffy meta review matches the screenshot plus Egghead Jinbe and replaces previous assessment markers', () => {
+test('January 1 Elbaph Luffy meta review matches the screenshot with requested placement follow-ups and replaces previous assessment markers', () => {
   const expectedRows = [
     [
       "SS",
@@ -1045,15 +1045,15 @@ test('January 1 Elbaph Luffy meta review matches the screenshot plus Egghead Jin
       "A",
       [
         "elbaph-monkey-d-luffy",
-        "film-red-shanks",
+        "the-wings-zoro-sanji",
         "future-where-i-m-the-most-free-jewelry-bonney",
         "animal-kingdom-pirates-lead-performer-king",
-        "the-wings-zoro-sanji",
         "the-four-emperors-monkey-d-luffy",
         "great-pirate-gol-d-roger",
         "flame-emperor-sabo",
         "the-five-elders-st-topman-warcury",
         "unexpected-collaboration-rob-lucci",
+        "film-red-shanks",
         "winner-island-trafalgar-law"
       ]
     ],
