@@ -27,6 +27,23 @@ export const siteUpdateCategoryLabels: Record<SiteUpdate["category"], string> = 
 
 // Only record additions available on the published site. See docs/site-updates.md.
 export const siteUpdates: readonly SiteUpdate[] = [
+  {
+    id: "elbaph-luffy-meta-tier-list-20270101",
+    date: "2027-01-01",
+    title: "Tier List updated after Elbaph Luffy's release",
+    category: "content",
+    featuredRank: 1,
+    image: {
+      src: "/characters/white/elbaph-monkey-d-luffy.webp",
+      alt: "Elbaph Monkey D. Luffy character artwork",
+      width: 505,
+      height: 525,
+      kind: "character",
+    },
+    description:
+      "Elbaph Luffy enters at the top of A Tier. Explore the updated rankings following his arrival, including seven Up and five Down assessments.",
+    links: [{ href: "/tier-list", label: "View the updated Tier List" }],
+  },
   { id: "st-gunko-pre-release-guide", date: "2026-12-15", title: "St. Gunko pre-release guide added", category: "guide", featuredRank: 1, image: { src: "/characters/red/holy-knight-st-gunko.png", alt: "St. Gunko character artwork", width: 500, height: 500, kind: "character" }, description: "Explore the pre-release St. Gunko guide, including announced abilities, skill and SP Capture clips, predicted matchups, and gameplay tips.", links: [{ href: "/characters/holy-knight-st-gunko", label: "Read Gunko's guide" }] },
   {
     id: "lucci-shanks-buffs-tier-list-20261112",
