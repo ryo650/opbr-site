@@ -1025,7 +1025,7 @@ test('December 29 moves green Oden and Yamato from C to B, and reorders Kuzan, B
 });
 
 
-test('January 1 Elbaph Luffy meta review matches the screenshot and replaces previous assessment markers', () => {
+test('January 1 Elbaph Luffy meta review matches the screenshot plus Egghead Jinbe and replaces previous assessment markers', () => {
   const expectedRows = [
     [
       "SS",
@@ -1064,6 +1064,7 @@ test('January 1 Elbaph Luffy meta review matches the screenshot and replaces pre
         "the-pirate-king-s-left-arm-scopper-gaban",
         "don-quixote-pirates-supreme-officer-pica",
         "the-four-emperors-marshall-d-teach",
+        "egghead-jinbe",
         "the-blue-dorry",
         "father-and-daughter-kuma-bonny",
         "great-pirate-edward-newgate",
@@ -1096,15 +1097,16 @@ test('January 1 Elbaph Luffy meta review matches the screenshot and replaces pre
   assert.deepEqual(visibleTierList.map(({ tier, characterIds }) => [tier, characterIds]), expectedRows);
   const ids = tierList.flatMap(({ characterIds }) => characterIds);
   const previousIds = tierListDecember29.flatMap(({ characterIds }) => characterIds);
-  assert.equal(ids.length, 40);
+  assert.equal(ids.length, 41);
   assert.equal(new Set(ids).size, ids.length);
   assert.ok(ids.every(id => characters[id]));
-  assert.deepEqual(ids.filter(id => !previousIds.includes(id)).sort(), ["elbaph-monkey-d-luffy","navy-hq-sword-koby"]);
+  assert.deepEqual(ids.filter(id => !previousIds.includes(id)).sort(), ["egghead-jinbe","elbaph-monkey-d-luffy","navy-hq-sword-koby"]);
   assert.deepEqual(previousIds.filter(id => !ids.includes(id)).sort(), ["germa-66-vinsmoke-niji","naval-science-team-battle-weapon-pacifista-mk-iii","navy-hq-fleet-admiral-akainu","punk-02-lilith","seraphim-s-shark","the-iron-giant-emet","unexpected-collaboration-kaku"]);
   assert.equal(characters['film-red-shanks'].element, 'green');
   assert.equal(characters['great-pirate-gol-d-roger'].element, 'black');
   assert.equal(characters['happy-halloween-uta'].element, 'black');
   assert.equal(characters['navy-hq-sword-koby'].element, 'red');
+  assert.equal(characters['egghead-jinbe'].element, 'black');
   const event = importantTierUpdates.find(({ id }) => id === '2027-01-01-elbaph-luffy-meta-review');
   const start = Date.parse(event.publishedAt);
   assert.equal(state(importantTierUpdates, start - 1, tierListDecember29).update.id, '2026-12-29-tier-placement');
@@ -1116,6 +1118,7 @@ test('January 1 Elbaph Luffy meta review matches the screenshot and replaces pre
     'animal-kingdom-pirates-lead-performer-king': 'rise',
     'great-pirate-gol-d-roger': 'rise',
     'the-four-emperors-marshall-d-teach': 'rise',
+    'egghead-jinbe': 'rise',
     'the-blue-dorry': 'rise',
     'happy-halloween-uta': 'rise',
     'the-wings-zoro-sanji': 'fall',
