@@ -157,7 +157,7 @@ test('Five Elders announcement matches the updated scout on Home and Updates', (
   const html = renderToStaticMarkup(React.createElement(SiteUpdateCard, { update }));
   assert.ok(html.includes('St. Topman Warcury and St. Shepherd Ju Peter Extreme Bounty Festival banner'));
   assert.ok(html.includes('aspect-ratio:1946 / 1032'));
-  const home = renderToStaticMarkup(React.createElement(HomeUpdates, { updates: siteUpdates }));
+  const home = renderToStaticMarkup(React.createElement(HomeUpdates, { updates: siteUpdates.filter(item => item.date <= update.date) }));
   const updates = renderToStaticMarkup(React.createElement(UpdatesList, { updates: siteUpdates }));
   for (const rendered of [home, updates]) {
     assert.ok(rendered.includes('Five Elders: Warcury &amp; Peter EX Scout updated'));
@@ -181,16 +181,17 @@ test('Warcury guide announcement uses its character portrait on Home and Updates
   assert.ok(card.includes('St. Topman Warcury character artwork'));
   assert.ok(card.includes('aspect-ratio:876 / 676'));
   assert.ok(card.includes('href="/characters/the-five-elders-st-topman-warcury"'));
-  assert.ok(getHomeSiteUpdates(siteUpdates).some(({ id }) => id === warcury.id));
+  assert.ok(getHomeSiteUpdates(siteUpdates.filter(item => item.date <= warcury.date)).some(({ id }) => id === warcury.id));
   const updates = renderToStaticMarkup(React.createElement(UpdatesList, { updates: siteUpdates }));
   assert.ok(updates.includes('St. Topman Warcury pre-release guide added'));
 });
 
-test('the Lucci and Shanks tier update leads both news lists with both character portraits', () => {
+test('the Lucci and Shanks tier update led both news lists when published and retains both character portraits', () => {
   const id = 'lucci-shanks-buffs-tier-list-20261112';
-  assert.equal(getHomeSiteUpdates(siteUpdates)[0].id, id);
-  assert.equal(getSortedSiteUpdates(siteUpdates)[0].id, id);
-  const home = renderToStaticMarkup(React.createElement(HomeUpdates, { updates: siteUpdates }));
+  const history = siteUpdates.filter(item => item.date <= '2026-11-12');
+  assert.equal(getHomeSiteUpdates(history)[0].id, id);
+  assert.equal(getSortedSiteUpdates(history)[0].id, id);
+  const home = renderToStaticMarkup(React.createElement(HomeUpdates, { updates: history }));
   const updates = renderToStaticMarkup(React.createElement(UpdatesList, { updates: siteUpdates }));
   for (const html of [home, updates]) {
     const card = html.match(new RegExp(`<article[^>]*aria-labelledby="update-${id}"[^>]*>.*?</article>`))?.[0];
@@ -223,4 +224,34 @@ test('long titles render safely, dates sort newest first, and input order is pre
   assert.doesNotMatch(html, /<script>/);
   assert.match(html, /<time dateTime="2026-10-01">Oct 1, 2026<\/time>/);
   assert.deepEqual(updates.map(update => update.id), ['older', 'newer']);
+});
+
+
+test('Elbaph Luffy tier update leads Home and Updates with the existing portrait and Tier List link', () => {
+  const id = 'elbaph-luffy-meta-tier-list-20270101';
+  const update = siteUpdates.find(item => item.id === id);
+  assert.ok(update);
+  assert.equal(update.date, '2027-01-01');
+  assert.equal(update.image.src, '/characters/white/elbaph-monkey-d-luffy.webp');
+  assert.equal(update.image.kind, 'character');
+  assert.deepEqual([update.image.width, update.image.height], [505, 525]);
+  assert.ok(fs.existsSync(path.join(__dirname, '../public', update.image.src)));
+  assert.equal(getHomeSiteUpdates(siteUpdates)[0].id, id);
+  assert.equal(getSortedSiteUpdates(siteUpdates)[0].id, id);
+  const { tierList } = require('../src/data/tierList');
+  const { importantTierUpdates } = require('../src/data/tier-important-updates');
+  assert.equal(tierList.find(row => row.tier === 'A').characterIds[0], 'elbaph-monkey-d-luffy');
+  const review = importantTierUpdates.find(item => item.id === '2027-01-01-elbaph-luffy-meta-review');
+  assert.equal(review.changes.filter(change => change.kind === 'rise').length, 7);
+  assert.equal(review.changes.filter(change => change.kind === 'fall').length, 5);
+  const home = renderToStaticMarkup(React.createElement(HomeUpdates, { updates: siteUpdates }));
+  const updates = renderToStaticMarkup(React.createElement(UpdatesList, { updates: siteUpdates }));
+  for (const html of [home, updates]) {
+    const card = html.match(new RegExp(`<article[^>]*aria-labelledby="update-${id}"[^>]*>.*?</article>`))?.[0];
+    assert.ok(card);
+    assert.ok(card.includes('Elbaph Luffy enters at the top of A Tier'));
+    assert.ok(card.includes(encodeURIComponent(update.image.src)));
+    assert.ok(card.includes('Elbaph Monkey D. Luffy character artwork'));
+    assert.ok(card.includes('href="/tier-list"'));
+  }
 });
