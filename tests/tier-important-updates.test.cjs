@@ -1061,10 +1061,10 @@ test('January 1 Elbaph Luffy meta review matches the screenshot plus Egghead Jin
       "B",
       [
         "battle-of-monsters-on-onigashima-kaido",
-        "the-pirate-king-s-left-arm-scopper-gaban",
-        "don-quixote-pirates-supreme-officer-pica",
         "the-four-emperors-marshall-d-teach",
         "egghead-jinbe",
+        "don-quixote-pirates-supreme-officer-pica",
+        "the-pirate-king-s-left-arm-scopper-gaban",
         "the-blue-dorry",
         "father-and-daughter-kuma-bonny",
         "great-pirate-edward-newgate",
