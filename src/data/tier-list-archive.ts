@@ -1235,3 +1235,80 @@ export const tierListDecember29 = [
   },
   { tier: "D", colorClass: "D", hidden: true, characterIds: [] },
 ];
+
+// Snapshot of the January 1 Elbaph Luffy rankings before the January 2 Roger placement.
+export const tierListJanuary1 = [
+  { tier: "god", colorClass: "god", hidden: true, characterIds: [] },
+  {
+    tier: "SS",
+    colorClass: "SS",
+    characterIds: [
+      "holy-knight-st-gunko",
+    ],
+  },
+  {
+    tier: "S",
+    colorClass: "S",
+    characterIds: [
+      "the-five-elders-st-marcus-mars",
+      "awakened-form-rob-lucci",
+      "the-five-elders-st-shepherd-ju-peter",
+    ],
+  },
+  {
+    tier: "A",
+    colorClass: "A",
+    characterIds: [
+      "elbaph-monkey-d-luffy",
+      "the-wings-zoro-sanji",
+      "future-where-i-m-the-most-free-jewelry-bonney",
+      "animal-kingdom-pirates-lead-performer-king",
+      "the-four-emperors-monkey-d-luffy",
+      "great-pirate-gol-d-roger",
+      "flame-emperor-sabo",
+      "the-five-elders-st-topman-warcury",
+      "unexpected-collaboration-rob-lucci",
+      "film-red-shanks",
+      "winner-island-trafalgar-law",
+    ],
+  },
+  {
+    tier: "B",
+    colorClass: "B",
+    characterIds: [
+      "battle-of-monsters-on-onigashima-kaido",
+      "the-four-emperors-marshall-d-teach",
+      "egghead-jinbe",
+      "don-quixote-pirates-supreme-officer-pica",
+      "the-pirate-king-s-left-arm-scopper-gaban",
+      "the-blue-dorry",
+      "father-and-daughter-kuma-bonny",
+      "great-pirate-edward-newgate",
+      "happy-halloween-uta",
+      "paramount-war-sengoku",
+      "ama-no-murakumo-sword-kizaru",
+      "the-five-elders-st-ethanbaron-v-nusjuro",
+      "blackbeard-pirates-kuzan",
+      "egghead-tony-tony-chopper",
+      "the-great-warrior-of-shandora-kalgara",
+    ],
+  },
+  {
+    tier: "C",
+    colorClass: "C",
+    characterIds: [
+      "kaido-s-son-yamato",
+      "the-five-elders-st-jaygarcia-saturn",
+      "seraphim-s-snake",
+      "film-z-zephyr",
+      "vegapunk-s-spy-stussy",
+      "daimyo-of-kuri-kozuki-oden",
+      "the-red-broggy",
+      "navy-hq-sword-koby",
+      "asl-ace-sabo-luffy",
+      "heir-to-the-shogun-of-wano-kozuki-oden",
+      "egghead-sanji",
+    ],
+  },
+  { tier: "D", colorClass: "D", hidden: true, characterIds: [] },
+];
