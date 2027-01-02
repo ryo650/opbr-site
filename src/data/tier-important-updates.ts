@@ -650,7 +650,20 @@ const january1ElbaphReview: ImportantTierUpdate = {
   ],
 };
 
+const january2RogerFollowUp: ImportantTierUpdate = {
+  id: "2027-01-02-black-roger-placement",
+  status: "published",
+  publishedAt: "2027-01-02T10:26:36+09:00",
+  title: "January 2 Tier Review: Black Roger placement",
+  summary: "Black Roger moves immediately after Gaban in B Tier while retaining his Up assessment. All other placements and assessment markers remain unchanged. These are relative evaluations, not official balance adjustments.",
+  changes: january1ElbaphReview.changes.map((change) =>
+    change.characterId === "great-pirate-gol-d-roger"
+      ? { ...change, fromTier: "A" as const, toTier: "B" as const, retainedAssessment: true, reason: "Moves from A to B Tier immediately after Gaban while keeping the existing Up assessment." }
+      : change),
+};
+
 export const importantTierUpdates: ImportantTierUpdate[] = [
+  january2RogerFollowUp,
   january1ElbaphReview,
   december29TierFollowUp,
   december26TierFollowUp,
