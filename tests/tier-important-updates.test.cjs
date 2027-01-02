@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { getImportantTierUpdateState, getTierChangeLabel } = require('../src/lib/tier-important-updates');
 const { importantTierUpdates } = require('../src/data/tier-important-updates');
 const { tierList, visibleTierList } = require('../src/data/tierList');
-const { tierListOctober10, tierListBeforeOctober22Reorder, tierListOctober22, tierListNovember4, tierListNovember15, tierListNovember19, tierListNovember24, tierListDecember7, tierListDecember9, tierListDecember16Gunko, tierListDecember16FollowUp, tierListDecember17, tierListDecember18, tierListDecember19, tierListDecember21, tierListDecember26, tierListDecember29 } = require('../src/data/tier-list-archive');
+const { tierListOctober10, tierListBeforeOctober22Reorder, tierListOctober22, tierListNovember4, tierListNovember15, tierListNovember19, tierListNovember24, tierListDecember7, tierListDecember9, tierListDecember16Gunko, tierListDecember16FollowUp, tierListDecember17, tierListDecember18, tierListDecember19, tierListDecember21, tierListDecember26, tierListDecember29, tierListJanuary1 } = require('../src/data/tier-list-archive');
 const { characters } = require('../src/data/characters');
 const { demoUpdate, demoNow, getDemoScenario } = require('./fixtures/tier-important-updates');
 const day = 24 * 60 * 60 * 1000;
@@ -1094,8 +1094,8 @@ test('January 1 Elbaph Luffy meta review matches the screenshot with requested p
       ]
     ]
   ];
-  assert.deepEqual(visibleTierList.map(({ tier, characterIds }) => [tier, characterIds]), expectedRows);
-  const ids = tierList.flatMap(({ characterIds }) => characterIds);
+  assert.deepEqual(tierListJanuary1.filter(row => !row.hidden && row.characterIds.length > 0).map(({ tier, characterIds }) => [tier, characterIds]), expectedRows);
+  const ids = tierListJanuary1.flatMap(({ characterIds }) => characterIds);
   const previousIds = tierListDecember29.flatMap(({ characterIds }) => characterIds);
   assert.equal(ids.length, 41);
   assert.equal(new Set(ids).size, ids.length);
@@ -1110,7 +1110,7 @@ test('January 1 Elbaph Luffy meta review matches the screenshot with requested p
   const event = importantTierUpdates.find(({ id }) => id === '2027-01-01-elbaph-luffy-meta-review');
   const start = Date.parse(event.publishedAt);
   assert.equal(state(importantTierUpdates, start - 1, tierListDecember29).update.id, '2026-12-29-tier-placement');
-  const after = state(importantTierUpdates, start, tierList);
+  const after = state(importantTierUpdates, start, tierListJanuary1);
   assert.equal(after.update, event);
   assert.deepEqual(Object.fromEntries(Object.entries(after.badges).map(([id, badge]) => [id, badge.kind])), {
     'elbaph-monkey-d-luffy': 'new',
@@ -1132,5 +1132,31 @@ test('January 1 Elbaph Luffy meta review matches the screenshot with requested p
     assert.equal(change.fromTier, previous.currentTiers[change.characterId] ?? null);
     assert.equal(change.toTier, after.currentTiers[change.characterId]);
   }
+  assert.deepEqual(state([event], start + 14 * day, tierListJanuary1).badges, {});
+});
+
+
+test('January 2 moves only black Roger immediately after Gaban in B and retains all assessment directions', () => {
+  const expected = structuredClone(tierListJanuary1);
+  const a = expected.find(row => row.tier === 'A').characterIds;
+  const b = expected.find(row => row.tier === 'B').characterIds;
+  const roger = 'great-pirate-gol-d-roger';
+  const gaban = 'the-pirate-king-s-left-arm-scopper-gaban';
+  assert.ok(a.includes(roger) && b.includes(gaban));
+  a.splice(a.indexOf(roger), 1);
+  b.splice(b.indexOf(gaban) + 1, 0, roger);
+  assert.deepEqual(tierList, expected);
+  const event = importantTierUpdates.find(({ id }) => id === '2027-01-02-black-roger-placement');
+  const start = Date.parse(event.publishedAt);
+  const before = state(importantTierUpdates, start - 1, tierListJanuary1);
+  const after = state(importantTierUpdates, start, tierList);
+  assert.equal(before.update.id, '2027-01-01-elbaph-luffy-meta-review');
+  assert.equal(after.update, event);
+  const kinds = badges => Object.fromEntries(Object.entries(badges).map(([id, badge]) => [id, badge.kind]));
+  assert.deepEqual(kinds(after.badges), kinds(before.badges));
+  assert.equal(after.currentTiers[roger], 'B');
+  assert.equal(after.badges[roger].kind, 'rise');
+  assert.equal(after.badges[roger].retainedAssessment, true);
+  assert.equal(getTierChangeLabel(after.badges[roger]).symbol, '↑');
   assert.deepEqual(state([event], start + 14 * day, tierList).badges, {});
 });
